@@ -1,0 +1,8 @@
+id,idea,reach_per_quarter,impact,confidence,effort_person_months,notes
+R1,Read-along audio highlighting,18000,2,0.8,3,Early readers follow words as they are read aloud
+R2,Offline downloads for trips,9000,1,0.8,2,Asked for in reviews; most sessions are at home
+R3,Parent weekly email summary,25000,0.5,0.5,1,Unclear if parents act on it
+R4,Dark mode,30000,0.25,1,0.5,Cheap; low impact on reading
+R5,Reading streak badges,15000,1,0.5,2,Risk of rewarding speed over understanding
+R6,Teacher classroom accounts,2000,3,0.5,6,New segment; needs sales and support
+R7,Arabic and English UI switch per child,8000,2,0.8,2,Bilingual families read in both
