@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aya Elbetar portfolio</title>
-<meta name="claude:search" content="Personal portfolio site for a Senior QA Engineer and Technical Product Manager. The hero has a giant name with an inspection lens that follows the pointer and switches between a QA view and a Product view. Five bugs are planted in the page for visitors to find; each one opens a written bug report and then fixes itself. Sections cover numbers, selected work, working method, recommendations, tools and contact.">
+<meta name="claude:search" content="Personal portfolio site for a Senior QA Engineer and Technical Product Manager. The hero has a giant name with an inspection lens that follows the pointer and switches between a QA view and a Product view. In the QA view five bugs are planted for visitors to find, each opening a written bug report; the Product view swaps them for a prioritisation exercise. Sections cover numbers, selected work, working method, recommendations, tools and contact.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=IBM+Plex+Sans+Arabic:wght@500&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -26,7 +26,11 @@
   --f-serif:"Instrument Serif",Georgia,"Times New Roman",serif;
   --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
   --gut:clamp(16px,4vw,56px);
+  --accent:var(--bug);  /* follows the chosen lens */
+  --accent-d:var(--bug); /* same, on the dark band */
 }
+body[data-mode="pm"]{--accent:var(--pm);--accent-d:#8196FF}
+body[data-mode="pm"] .qa-only,body[data-mode="qa"] .pm-only{display:none!important}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;overflow-x:hidden;
@@ -46,7 +50,8 @@ h2,h3{text-wrap:balance}
 .counter{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--ink);border-radius:999px;padding:7px 12px;background:var(--paper);cursor:pointer}
 .counter i{width:9px;height:9px;border-radius:50%;background:var(--bug);display:block}
 .counter.done i{background:var(--pass)}
-.cta{display:inline-flex;align-items:center;gap:8px;background:var(--bug);color:#fff;text-decoration:none;font-weight:600;padding:9px 16px;border-radius:8px;border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+span.counter{cursor:default}span.counter i{background:var(--pm)}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:9px 16px;border-radius:8px;border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s}
 .cta:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
 @media (max-width:520px){.cta.nav-cta{display:none}}
 
@@ -81,7 +86,7 @@ section{padding:clamp(56px,8vw,112px) var(--gut)}
 .eyebrow{color:var(--ink-2);margin-bottom:18px;display:flex;gap:10px;align-items:center}
 .eyebrow::before{content:"";width:28px;height:1.5px;background:currentColor}
 .h-xl{font-family:var(--f-display);font-stretch:105%;font-weight:800;text-transform:uppercase;font-size:clamp(38px,7vw,96px);line-height:.92;letter-spacing:-.025em}
-.h-xl em{font-family:var(--f-serif);font-weight:400;font-style:italic;text-transform:none;letter-spacing:-.01em;color:var(--bug)}
+.h-xl em{font-family:var(--f-serif);font-weight:400;font-style:italic;text-transform:none;letter-spacing:-.01em;color:var(--accent)}
 .lede{max-width:62ch;font-size:clamp(17px,1.5vw,20px);color:var(--ink);margin-top:26px}
 .split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
 @media (max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
@@ -94,6 +99,21 @@ section{padding:clamp(56px,8vw,112px) var(--gut)}
 .pips i.on{background:var(--pass)}
 .ghost-btn{border:1.5px solid var(--ink);background:none;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:14px}
 .ghost-btn:hover{background:var(--ink);color:var(--paper)}
+.opts{display:grid;gap:8px;margin-top:16px}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--ink);border-radius:8px;padding:10px 12px;background:none;cursor:pointer;font-weight:600;font-size:14.5px;line-height:1.3}
+.opt:hover{background:var(--ink);color:var(--paper)}
+.rank{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.rank li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:baseline;font-size:14px;font-weight:600;line-height:1.3}
+.rank .sc{font-family:var(--f-mono);font-size:12px;font-variant-numeric:tabular-nums;font-weight:500}
+.rank .bar{grid-column:1/-1;height:8px;border-radius:2px;background:var(--paper-2);border:1px solid var(--line);overflow:hidden}
+.rank .bar b{display:block;height:100%;background:var(--ink-2)}
+.rank li.bet .bar b{background:var(--pm)}
+.rank .tg{font-family:var(--f-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;padding:2px 6px;border-radius:3px;margin-left:6px;white-space:nowrap;color:#fff;background:var(--pm)}
+.rank .tg.you{background:var(--ink)}
+.verdict{margin-top:14px;font-size:14.5px;color:var(--ink)}
+.verdict strong{display:block;margin-bottom:6px}
+.pick .foot{margin-top:14px;display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;font-size:13.5px}
+.pick .note{margin-top:10px;font-size:12.5px;color:var(--ink-2)}
 
 /* numbers */
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--paper);margin-top:44px}
@@ -108,12 +128,17 @@ section{padding:clamp(56px,8vw,112px) var(--gut)}
 .bug:focus-visible{outline:3px solid var(--pm);outline-offset:3px}
 body.hints .bug:not(.fixed){outline:3px dashed var(--bug);outline-offset:5px;animation:pulse 1.2s ease-in-out infinite}
 @keyframes pulse{50%{outline-offset:8px}}
+body[data-mode="pm"] .bug{cursor:inherit;pointer-events:none;outline:none!important;animation:none!important}
+body[data-mode="pm"] .fixed-mark{display:none}
+body[data-mode="pm"] .card[data-role~="pm"]{order:-1}
+body[data-mode="pm"] .card:nth-child(n){margin-top:0}
+body[data-mode="pm"] .col.pm{order:-1}
 .fixed-mark{display:inline-flex;align-items:center;gap:4px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--pass);padding:2px 6px;border-radius:3px;margin-left:8px;vertical-align:middle;font-weight:500;font-style:normal;white-space:nowrap}
 
 /* work band */
 .work{background:var(--ink);color:var(--paper);background-image:none}
 .work .eyebrow{color:#9BA39D}
-.work .h-xl em{color:var(--bug)}
+.work .h-xl em,.contact .h-xl em{color:var(--accent-d)}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px) clamp(20px,3vw,40px);margin-top:52px}
 @media (max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}}
 .card{min-width:0}
@@ -202,12 +227,13 @@ footer{background:var(--ink);color:#8C948E;padding:22px var(--gut);border-top:1p
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
-<body>
+<body data-mode="qa">
 
 <nav class="nav" aria-label="Main">
   <a class="wordmark" href="#top"><span>AYA</span>ELBETAR</a>
   <div class="nav-right">
-    <button class="counter mono" id="counter" type="button" aria-label="Open bug hunt progress"><i></i><span id="counterText">Bugs 0/5</span></button>
+    <button class="counter mono qa-only" id="counter" type="button" aria-label="Open bug hunt progress"><i></i><span id="counterText">Bugs 0/5</span></button>
+    <span class="counter mono pm-only"><i></i>Product view</span>
     <a class="cta nav-cta" href="#contact">Work with me <span aria-hidden="true">↓</span></a>
   </div>
 </nav>
@@ -232,9 +258,9 @@ footer{background:var(--ink);color:#8C948E;padding:22px var(--gut);border-top:1p
   <div class="ring" aria-hidden="true"></div>
   <div class="side mono" aria-hidden="true">Portfolio · 2026</div>
   <h1 class="id-card"><strong>Aya Elbetar</strong><span>Senior QA Engineer &amp; Technical Product Manager</span><span>Web, mobile, API and AI products</span></h1>
-  <div class="lens-switch" role="group" aria-label="Choose lens">
-    <button type="button" id="lensQa" aria-pressed="true">QA lens</button>
-    <button type="button" id="lensPm" aria-pressed="false">Product lens</button>
+  <div class="lens-switch" role="group" aria-label="Choose view">
+    <button type="button" id="lensQa" aria-pressed="true">QA view</button>
+    <button type="button" id="lensPm" aria-pressed="false">Product view</button>
   </div>
 </header>
 
@@ -243,10 +269,19 @@ footer{background:var(--ink);color:#8C948E;padding:22px var(--gut);border-top:1p
   <div class="wrap split">
     <div>
       <p class="eyebrow mono">01 · Statement</p>
-      <h2 class="h-xl">A portfolio that <em>passes inspection.</em></h2>
-      <p class="lede">I test products the way their hardest user would, and I manage them the way a tester would: requirements read before a line is written, acceptance criteria that can be checked, and a clear go or no-go before every release.</p>
+      <h2 class="h-xl qa-only">A portfolio that <em>passes inspection.</em></h2>
+      <p class="lede qa-only">I test products the way their hardest user would, and I manage them the way a tester would: requirements read before a line is written, acceptance criteria that can be checked, and a clear go or no-go before every release.</p>
+      <h2 class="h-xl pm-only">A roadmap that <em>can be tested.</em></h2>
+      <p class="lede pm-only">I manage products the way a tester would. Every requirement gets an ID, every acceptance criterion can be checked, and every release ends with a written go or no-go. A requirement nobody can test is not finished.</p>
     </div>
-    <aside class="hunt" aria-labelledby="huntTitle">
+    <aside class="hunt pick pm-only" aria-labelledby="pickTitle">
+      <p class="mono" style="color:var(--pm)">Live exercise</p>
+      <h3 id="pickTitle">Which idea would you build next?</h3>
+      <p id="pickIntro">Four ideas for a children's reading app. The goal this quarter: more children finishing the books they start. Pick one, then compare with my call.</p>
+      <div id="pickBody"></div>
+      <p class="note">Sample case from my product portfolio. The product and its numbers are fictional and show the method.</p>
+    </aside>
+    <aside class="hunt qa-only" aria-labelledby="huntTitle">
       <p class="mono" style="color:var(--bug)">Live test</p>
       <h3 id="huntTitle">I planted 5 bugs in this page</h3>
       <p>Find one and click it. You get the report I would file, and the page fixes itself.</p>
@@ -294,7 +329,7 @@ footer{background:var(--ink);color:#8C948E;padding:22px var(--gut);border-top:1p
         <p class="d">Tested AI invoice OCR, barcode management, inventory matching and the QuickBooks Online integration. Found duplicate bills and sync failures that showed no error.</p>
       </article>
 
-      <article class="card">
+      <article class="card" data-role="pm">
         <div class="cover" style="--c:#F2B01E;--t:#5B3D00">
           <div class="top mono"><span>Product</span><span>EdTech · Kids</span></div>
           <div class="mega" aria-hidden="true">Noory</div>
@@ -305,7 +340,7 @@ footer{background:var(--ink);color:#8C948E;padding:22px var(--gut);border-top:1p
         <p class="d">I define requirements and priorities for an Arabic children's reading platform, then build and test features hands-on with AI-assisted coding tools.</p>
       </article>
 
-      <article class="card">
+      <article class="card" data-role="pm qa">
         <div class="cover" style="--c:#7A1F3D;--t:#FFC7D8">
           <div class="top mono"><span>Product + QA</span><span>ERP · Mobile</span></div>
           <div class="mega" aria-hidden="true">Elite</div>
@@ -426,7 +461,7 @@ footer{background:var(--ink);color:#8C948E;padding:22px var(--gut);border-top:1p
 </section>
 </main>
 
-<footer><span class="mono">Aya Elbetar · <button class="bug" data-bug="3" type="button">2062</button></span><span class="mono" id="footState">Build status: 5 known defects</span></footer>
+<footer><span class="mono">Aya Elbetar · <button class="bug" data-bug="3" type="button">2062</button></span><span class="mono qa-only" id="footState">Build status: 5 known defects</span><span class="mono pm-only">Product view</span></footer>
 
 <aside class="report" id="report" aria-live="polite" aria-label="Bug report">
   <header><span class="mono" id="rId">BUG</span><button class="x" id="rClose" type="button" aria-label="Close report">×</button></header>
@@ -453,20 +488,51 @@ const BUGS = {
 };
 const AR = 'جودة اللغة العربية';
 const $ = s => document.querySelector(s);
-const state = { found: [] };
+const state = { found: [], mode: 'qa', pick: null };
 
+const BROKEN_AR=[...AR].reverse().join('\u200c');
 function mark(){ const m=document.createElement('span'); m.className='fixed-mark'; m.textContent='✓ fixed'; return m; }
-const FIX = {
-  1:b=>{ b.textContent='Toolbox'; },
-  2:b=>{},
-  3:b=>{ b.textContent='2026'; },
-  4:b=>{ const a=document.createElement('span'); a.className='cta'; a.textContent='Hire me on Upwork'; $('#ctaSlot').replaceChildren(a); },
-  5:b=>{ b.textContent=AR; b.dir='rtl'; b.lang='ar'; }
-};
-function applyFix(n){
+// Draw one planted bug in its broken or fixed state. Product view always shows the page clean.
+function renderBug(n){
+  const found=state.found.includes(n), clean=found||state.mode==='pm';
+  if(n===4){
+    const el=document.createElement(clean?'span':'button');
+    if(clean){ el.className='cta'; el.textContent='Hire me on Upwork'; }
+    else { el.className='bug btnbug'; el.type='button'; el.dataset.bug='4'; el.textContent='{{contact.cta_hire}}'; }
+    $('#ctaSlot').replaceChildren(el); return;
+  }
   const b=document.querySelector('.bug[data-bug="'+n+'"]'); if(!b) return;
-  b.classList.add('fixed'); FIX[n](b);
-  if(n!=4) b.after(mark());
+  b.classList.toggle('fixed',clean); b.tabIndex=state.mode==='pm'?-1:0;
+  if(n===1) b.textContent=clean?'Toolbox':'Tolbox';
+  if(n===3) b.textContent=clean?'2026':'2062';
+  if(n===5){ b.textContent=clean?AR:BROKEN_AR; b.dir=clean?'rtl':'ltr'; if(clean) b.lang='ar'; else b.removeAttribute('lang'); }
+  const nx=b.nextElementSibling; if(nx&&nx.classList.contains('fixed-mark')) nx.remove();
+  if(found) b.after(mark());
+}
+function renderBugs(){ [1,2,3,4,5].forEach(renderBug); }
+
+// Product view exercise: RICE ranking taken from the sample case in my product portfolio.
+const IDEAS=[
+  {k:'dark', t:'Dark mode', rice:15000, say:'Top RICE score, and it does ship. It is not the bet: its effect on reading is minimal.'},
+  {k:'read', t:'Read-along audio highlighting', rice:9600, bet:true, say:'Same call as mine.'},
+  {k:'mail', t:'Parent weekly email summary', rice:6250, say:'Wide reach, but confidence is 50%. It is unclear whether parents act on it.'},
+  {k:'teach',t:'Teacher classroom accounts', rice:500, say:'The biggest impact per user, but it opens a new segment. That needs a strategy decision before a score.'}
+];
+function renderPick(){
+  const box=$('#pickBody'), pick=IDEAS.find(i=>i.k===state.pick);
+  if(!pick){
+    box.innerHTML='<div class="opts">'+[IDEAS[3],IDEAS[0],IDEAS[2],IDEAS[1]].map(i=>'<button class="opt" type="button" data-pick="'+i.k+'">'+i.t+'</button>').join('')+'</div>';
+    return;
+  }
+  box.innerHTML='<ol class="rank">'+IDEAS.map(i=>'<li class="'+(i.bet?'bet':'')+'"><span>'+i.t+(i.bet?'<span class="tg">My bet</span>':'')+(i.k===pick.k?'<span class="tg you">Your pick</span>':'')+'</span><span class="sc">RICE '+i.rice.toLocaleString('en-US')+'</span><span class="bar"><b style="width:'+Math.max(3,i.rice/150)+'%"></b></span></li>').join('')+'</ol>'+
+    '<p class="verdict"><strong></strong>My call: read-along highlighting is the next bet, because it serves the quarter\'s goal. Dark mode tops the ranking only because it is cheap, so it ships alongside as a small task. RICE is an input, not the decision.</p>'+
+    '<div class="foot"><button class="ghost-btn" type="button" id="pickAgain">Pick again</button><a href="https://github.com/ayaelbetar/product-portfolio">Read the full case: brief, PRD, metrics, test strategy ↗</a></div>';
+  box.querySelector('.verdict strong').textContent=pick.say;
+}
+function setMode(k){
+  state.mode=k; document.body.dataset.mode=k; $('#top').dataset.lens=k;
+  $('#lensQa').setAttribute('aria-pressed',k==='qa'); $('#lensPm').setAttribute('aria-pressed',k==='pm');
+  $('#report').classList.remove('open'); renderBugs();
 }
 function paint(){
   const n=state.found.length;
@@ -493,13 +559,15 @@ function progressPanel(){
 }
 
 function start(saved){
-  $('#arBug').textContent=[...AR].reverse().join('\u200c');
-  (saved && Array.isArray(saved.found) ? saved.found : []).forEach(n=>{ if(BUGS[n] && !state.found.includes(n)){ state.found.push(n); applyFix(n); } });
-  paint();
+  (saved && Array.isArray(saved.found) ? saved.found : []).forEach(n=>{ if(BUGS[n] && !state.found.includes(n)) state.found.push(n); });
+  if(saved && IDEAS.some(i=>i.k===saved.pick)) state.pick=saved.pick;
+  setMode(saved && saved.mode==='pm' ? 'pm' : 'qa'); renderPick(); paint();
   document.addEventListener('click',e=>{
-    const b=e.target.closest('.bug'); if(!b) return;
+    const o=e.target.closest('[data-pick]'); if(o){ state.pick=o.dataset.pick; renderPick(); return; }
+    if(e.target.closest('#pickAgain')){ state.pick=null; renderPick(); return; }
+    const b=e.target.closest('.bug'); if(!b || state.mode==='pm') return;
     const n=+b.dataset.bug;
-    if(!state.found.includes(n)){ state.found.push(n); applyFix(n); paint(); }
+    if(!state.found.includes(n)){ state.found.push(n); renderBug(n); paint(); }
     showReport(n);
   });
   $('#rClose').addEventListener('click',()=>$('#report').classList.remove('open'));
@@ -511,9 +579,8 @@ function start(saved){
 
   // lens
   const stage=$('#top');
-  const setLens=k=>{ stage.dataset.lens=k; $('#lensQa').setAttribute('aria-pressed',k==='qa'); $('#lensPm').setAttribute('aria-pressed',k==='pm'); };
-  $('#lensQa').addEventListener('click',()=>setLens('qa'));
-  $('#lensPm').addEventListener('click',()=>setLens('pm'));
+  $('#lensQa').addEventListener('click',()=>setMode('qa'));
+  $('#lensPm').addEventListener('click',()=>setMode('pm'));
   let manual=false, t0=performance.now(); const small=matchMedia('(max-width:640px)');
   const move=e=>{ const r=stage.getBoundingClientRect(); manual=true; stage.style.setProperty('--x',(e.clientX-r.left)+'px'); stage.style.setProperty('--y',(e.clientY-r.top)+'px'); };
   stage.addEventListener('pointermove',move);
@@ -524,7 +591,7 @@ function start(saved){
   }
 }
 const hot=window.claude&&window.claude.hot;
-if(hot&&hot.snapshot) hot.snapshot(()=>({found:state.found}));
+if(hot&&hot.snapshot) hot.snapshot(()=>({found:state.found,mode:state.mode,pick:state.pick}));
 if(hot&&hot.ready) hot.ready(start); else start((hot&&hot.data)||{});
 </script>
 </body>
