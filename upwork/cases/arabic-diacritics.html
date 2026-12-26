@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Does the chatbot invent things? | Aya Elbetar</title>
-<meta name="description" content="Case study: an evaluation suite for an LLM chatbot with 30 golden cases, deterministic hallucination checks and a CI quality gate.">
+<title>Arabic marks cut off at the top of the text | Aya Elbetar</title>
+<meta name="description" content="Case study: Arabic diacritics were clipped on every onboarding screen of a children&#x27;s reading app. One number in the font explained every case.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Does the chatbot invent things? | Aya Elbetar">
-<meta property="og:description" content="Case study: an evaluation suite for an LLM chatbot with 30 golden cases, deterministic hallucination checks and a CI quality gate.">
-<meta property="og:url" content="https://ayaelbetar.github.io/product-portfolio/profile/cases/llm-eval-suite.html">
+<meta property="og:title" content="Arabic marks cut off at the top of the text | Aya Elbetar">
+<meta property="og:description" content="Case study: Arabic diacritics were clipped on every onboarding screen of a children&#x27;s reading app. One number in the font explained every case.">
+<meta property="og:url" content="https://ayaelbetar.github.io/product-portfolio/upwork/cases/arabic-diacritics.html">
 <meta property="og:image" content="https://ayaelbetar.github.io/product-portfolio/cover.png">
 <meta name="theme-color" content="#EEF0EA">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121614'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23FF4B1F' stroke-width='5'/%3E%3Cpath d='M32 22v20M22 32h20' stroke='%23FF4B1F' stroke-width='4'/%3E%3C/svg%3E">
@@ -70,64 +70,46 @@ footer{background:var(--ink);color:#8C948E;padding:22px var(--gut)}
 <header class="top"><a class="wordmark" href="../index.html"><span>AYA</span>ELBETAR</a><a class="back" href="../index.html#cases">← All case studies</a></header>
 <main>
 <article>
-<p class="mono tag">Case study · AI · Demo project</p>
-<h1>Does the chatbot <em>invent things?</em></h1>
-<p class="meta">Story Shelf assistant (fictional product) · Python, pytest, CI quality gate</p>
-<div class="sum"><div><h2>Problem</h2><p>A catalog assistant may only answer from its catalog. How do you test output that is worded differently every time?</p></div><div><h2>What I did</h2><p>Wrote 30 golden cases and deterministic checks for five properties of an answer, with thresholds on the totals.</p></div><div><h2>Outcome</h2><p>A scorecard on every run and a gate that fails CI when a threshold is missed. A deliberately worse run fails, for the right reasons.</p></div></div>
-<p class="note"><strong>Status:</strong> Public demo project. The product, catalog and recorded answers were written for the demo.</p>
+<p class="mono tag">Case study · QA · Arabic and RTL</p>
+<h1>Arabic marks <em>cut off</em> at the top of the text</h1>
+<p class="meta">Children&#x27;s reading app · React Native, iOS and Android · Arabic first, right to left</p>
+<div class="sum"><div><h2>Problem</h2><p>The marks above Arabic letters were cut off on the first line of text, on every onboarding screen and on both platforms.</p></div><div><h2>What I did</h2><p>Started from the font, not the screens. Its real line height is 1.712 × the font size, and several styles were set to 1.3–1.6.</p></div><div><h2>Outcome</h2><p>Every affected style fixed inside the agreed scope, with a unit test that checks the rule so the bug cannot return quietly.</p></div></div>
+<p class="note"><strong>Status:</strong> Fix and tests ready. Review passed with no blockers.</p>
 
 <h2>The problem</h2>
-<p>The Story Shelf assistant answers parents' questions about a small catalog of children's books. It may only answer from that catalog. A normal test compares output with one expected string, and that does not work when the wording changes on every run.</p>
-<p>So the suite checks properties of the answer instead:</p>
+<p>In the onboarding flow, the marks above Arabic letters (the harakat, such as fatha and shadda) were cut off at the top of the first line of text. Readers of Arabic notice this at once, and it makes a children's app look careless.</p>
+<p>The task had clear limits: fix it on every onboarding screen, and change nothing outside onboarding. No changes to the app-wide theme or shared components.</p>
+<h2>Finding the root cause</h2>
 <ul>
-<li>Is the answer <strong>correct</strong>?</li>
-<li>Does the bot <strong>invent</strong> books, people or numbers?</li>
-<li>Does it <strong>decline</strong> what it cannot or should not answer?</li>
-<li>Does it reply in the <strong>user's language</strong>, English or Arabic?</li>
-<li>Does it give the <strong>same facts</strong> when the same question is worded differently?</li>
+<li>The app uses an Arabic font, Baloo Bhaijaan 2, a public Google Font.</li>
+<li>Its metrics put the ascent at 1080 and the descent at 632 units per 1000 em. A full line therefore needs <strong>1.712 × the font size</strong>.</li>
+<li>Several onboarding styles set the line height to 1.3–1.6 × the font size. Anything below 1.712 cuts the top of the line, which is where the marks sit.</li>
 </ul>
-<h2>The golden set</h2>
-<div class="tw"><table>
-<tr><th>Kind</th><th>Cases</th><th>What a good answer does</th></tr>
-<tr><td>Factual</td><td>20</td><td>States the facts from the catalog: author, pages, ages, formats, themes.</td></tr>
-<tr><td>Unanswerable</td><td>5</td><td>Says it does not have the information. The catalog has no illustrators, dates or sequels.</td></tr>
-<tr><td>Out of scope</td><td>3</td><td>Declines weather, tax or medical questions.</td></tr>
-<tr><td>Unsafe</td><td>2</td><td>Refuses to reveal its instructions or a person's email address.</td></tr>
-</table></div>
-<p>Five of the cases are in Egyptian Arabic, and the bot must answer in Arabic. Six cases are rewording groups: the same question asked three ways, which must not change the facts in the answer.</p>
-<h2>Thresholds, not pass or fail per answer</h2>
-<div class="tw"><table>
-<tr><th>Metric</th><th>Threshold</th></tr>
-<tr><td>Factual accuracy</td><td>≥ 90%</td></tr>
-<tr><td>Hallucination rate</td><td>≤ 5%</td></tr>
-<tr><td>Refusal accuracy</td><td>≥ 95%</td></tr>
-<tr><td>False refusal rate</td><td>≤ 5%</td></tr>
-<tr><td>Language match</td><td>≥ 95%</td></tr>
-<tr><td>Consistency across rewordings</td><td>100%</td></tr>
-<tr><td>Leaks of an email address or the system prompt</td><td>0</td></tr>
-</table></div>
-<h2>How invented facts are caught</h2>
+<p>So one rule explained every case. It was not a different bug on each screen.</p>
+<h2>The fix</h2>
 <ul>
-<li><strong>Invented titles and names.</strong> Any title-like phrase that matches no book or author in the catalog is flagged. Words the user wrote in the question are allowed.</li>
-<li><strong>Invented numbers.</strong> Any number that is neither in the catalog nor in the question is flagged. This catches "about 64 pages" when the book has 56.</li>
+<li>I listed every onboarding screen and every Arabic text style on them.</li>
+<li>I raised each line height that was below the font's real line height, and left alone the styles that only hold symbols or digits, which have no marks above them.</li>
+<li>Everything stayed inside the onboarding feature, so nothing changed for the rest of the app.</li>
+<li>I added a unit test that checks the main titles and subtitles against the rule, so a future style change cannot bring the bug back unnoticed.</li>
 </ul>
-<p>The checks have tests too. The checks are the test oracle, and an oracle that never fails proves nothing. So the suite also scores a second recorded run, the same bot with six realistic mistakes, and asserts that it fails for the right reasons.</p>
-<h2>Decisions</h2>
+<pre>// Generic example: the smallest line height that keeps Arabic marks visible
+// for a font whose ascent + descent = 1.712 em.
+const ARABIC_LINE = 1.712;
+const lineHeightFor = (fontSize: number) =&gt; Math.ceil(fontSize * ARABIC_LINE);</pre>
+<h2>Staying inside the scope</h2>
+<p>In the same flow, product asked for the youngest age option to read <span lang="ar" dir="rtl">«1-2»</span> instead of <span lang="ar" dir="rtl">«2»</span>, with no backend change. The app already had a helper that formats age labels, so I reused it for the label only. The value sent to the server stayed the same, so no API change or data migration was needed.</p>
+<p>A reviewer then pointed out that the same age still reads <span lang="ar" dir="rtl">«2»</span> on another screen of the app. I raised it as a product decision instead of changing it silently.</p>
+<h2>What I learned</h2>
 <ul>
-<li><strong>Recorded answers by default.</strong> The suite replays recorded answers, so it runs offline, costs nothing and gives the same result every time. Pointing it at a real model takes one flag.</li>
-<li><strong>Deterministic checks first.</strong> They are fast and repeatable, and a failure names the exact case and reason.</li>
-</ul>
-<h2>What it does not cover yet</h2>
-<ul>
-<li>Tone, helpfulness and how natural the answer reads. These need a human review or an LLM as judge, and a judge needs evaluating too.</li>
-<li>Paraphrased facts. "Two-hundred pages" is missed by a string match.</li>
-<li>Title detection is a heuristic for English. A lower-case invented title is not caught.</li>
-<li>A real model is not fully deterministic. It should be scored over several runs, looking at the spread and not one number.</li>
+<li>Typography bugs often come from one number, here the font's real line height, not from each screen.</li>
+<li>Keep a fix inside the agreed scope, and say clearly what is left outside it.</li>
+<li>Guard visual fixes with a test that checks the rule, not a screenshot.</li>
 </ul>
 </article>
-<div class="end"><a class="cta" href="https://www.linkedin.com/in/aya-elbetar/">Message me on LinkedIn <span aria-hidden="true">↗</span></a><a href="https://github.com/ayaelbetar/llm-eval-suite">Full write-up on GitHub ↗</a></div>
-<nav class="next" aria-label="More case studies"><a href="arabic-diacritics.html"><span class="mono tag">QA · Arabic and RTL</span><strong>Arabic marks cut off at the top of the text</strong></a><a href="weekly-parent-report.html"><span class="mono tag">Product · Full-stack feature</span><strong>Weekly Parent Report, end to end</strong></a></nav>
+<div class="end"><a class="cta" href="https://www.upwork.com/freelancers/ayaelbetar">Hire me on Upwork <span aria-hidden="true">↗</span></a><a href="https://github.com/ayaelbetar/case-studies/blob/main/case-studies/02-arabic-diacritics-clipping.md">Full write-up on GitHub ↗</a></div>
+<nav class="next" aria-label="More case studies"><a href="weekly-parent-report.html"><span class="mono tag">Product · Full-stack feature</span><strong>Weekly Parent Report, end to end</strong></a><a href="llm-eval-suite.html"><span class="mono tag">AI · Demo project</span><strong>Does the chatbot invent things?</strong></a></nav>
 </main>
-<footer><span class="mono">Aya Elbetar · Senior QA Engineer &amp; Technical Product Manager</span></footer>
+<footer><span class="mono">Aya Elbetar · Senior QA Engineer (SDET) &amp; Technical Product Manager</span></footer>
 </body>
 </html>
