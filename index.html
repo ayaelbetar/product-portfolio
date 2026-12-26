@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aya Elbetar | Senior QA Engineer &amp; Technical Product Manager</title>
-<meta name="claude:search" content="Personal portfolio site for a Senior QA Engineer and Technical Product Manager. The hero has a giant name with an inspection lens that follows the pointer and switches between a QA view and a Product view. In the QA view five bugs are planted for visitors to find, each opening a written bug report; the Product view swaps them for a prioritisation exercise. Sections cover about, selected work, open-source projects, working method, experience, recommendations, tools, services and contact.">
+<meta name="claude:search" content="Personal portfolio site for a Senior QA Engineer and Technical Product Manager. The hero has a giant name with an inspection lens that follows the pointer and switches between a QA view and a Product view. In the QA view five bugs are planted for visitors to find, each opening a written bug report; the Product view swaps them for a prioritisation exercise. Sections cover about, selected work, open-source projects, working method, experience, case studies, recommendations, tools and contact.">
 <meta name="description" content="Aya Elbetar, Senior QA Engineer and Technical Product Manager. An interactive portfolio: find the five planted bugs in the QA view, or try a prioritisation exercise in the Product view.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Aya Elbetar · Senior QA Engineer &amp; Technical Product Manager">
@@ -144,16 +144,43 @@ section{padding:clamp(56px,8vw,112px) var(--gut);scroll-margin-top:56px}
 .about p{max-width:62ch;font-size:clamp(16.5px,1.35vw,18.5px)}
 .about p+p{margin-top:16px}
 /* building now */
-.build{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--paper);margin-top:44px}
+.build{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--paper);margin-top:16px}
 .build>a{display:block;padding:24px 22px;text-decoration:none;border-bottom:1.5px solid var(--ink);border-right:1.5px solid var(--ink);min-width:0;transition:background .15s}
 .build>a:hover{background:var(--paper-2)}
 .build>a:nth-child(even){border-right:0}
-.build>a:last-child{grid-column:1/-1;border:0}
+.build>a{border-bottom:0}
 .build .n{font-family:var(--f-mono);font-size:12px;color:var(--accent-ink)}
 .build h3{font-family:var(--f-display);font-weight:800;font-size:22px;letter-spacing:-.015em;line-height:1.15;margin:8px 0 6px}
 .build p{font-size:15px;color:var(--ink-2);max-width:60ch}
 .build .go{display:inline-block;margin-top:10px;font-family:var(--f-mono);font-size:12px;text-decoration:underline;text-underline-offset:3px}
-@media (max-width:760px){.build{grid-template-columns:minmax(0,1fr)}.build>a:nth-child(n){border-right:0}}
+@media (max-width:760px){.build{grid-template-columns:minmax(0,1fr)}.build>a:nth-child(n){border-right:0}.build>a:first-child{border-bottom:1.5px solid var(--ink)}}
+/* story shelf flow */
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin-top:44px}
+.flow>a{position:relative;display:block;text-decoration:none;border:1.5px solid var(--ink);border-radius:14px;background:var(--paper);padding:22px;box-shadow:5px 5px 0 var(--ink);min-width:0;transition:transform .15s,box-shadow .15s}
+.flow>a:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.flow>a+a::before{content:"→";position:absolute;left:-28px;top:50%;transform:translateY(-50%);font-family:var(--f-mono);font-size:20px;color:var(--ink)}
+.flow .n{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink)}
+.flow h3{font-family:var(--f-display);font-weight:800;font-size:22px;letter-spacing:-.015em;line-height:1.15;margin:8px 0 6px}
+.flow p{font-size:15px;color:var(--ink-2)}
+.flow .go,.case .go{display:inline-block;margin-top:10px;font-family:var(--f-mono);font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.flow-note{margin-top:18px;font-size:14.5px;color:var(--ink-2);max-width:70ch}
+.sub{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-top:48px}
+@media (max-width:860px){.flow{grid-template-columns:minmax(0,1fr);gap:34px}.flow>a+a::before{content:"↓";left:22px;top:-30px;transform:none}}
+/* case studies */
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px}
+@media (max-width:860px){.cases{grid-template-columns:minmax(0,1fr)}}
+.case{display:flex;flex-direction:column;gap:10px;text-decoration:none;border:1.5px solid var(--ink);border-radius:14px;background:var(--paper);padding:24px;min-width:0;transition:transform .15s,box-shadow .15s}
+.case:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.case .mono{color:var(--accent-ink)}
+.case h3{font-family:var(--f-display);font-weight:800;font-size:24px;letter-spacing:-.015em;line-height:1.1}
+.case p{font-size:15.5px;color:var(--ink-2)}
+.case dl{margin:4px 0 0;display:grid;gap:8px;font-size:14.5px}
+.case dt{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.case dd{margin:0}
+.case .go{margin-top:auto;padding-top:10px}
+body[data-mode="pm"] .case[data-role="pm"]{order:-1}
+.contact .links{display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center}
+.contact .links a{color:var(--paper);font-family:var(--f-mono);font-size:13px;text-underline-offset:4px}
 /* experience */
 .xp{list-style:none;margin:40px 0 0;padding:0;border-top:1.5px solid var(--ink)}
 .xp li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr) minmax(0,1.5fr);gap:6px 24px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
@@ -294,7 +321,7 @@ footer{background:var(--ink);color:#8C948E;padding:22px var(--gut);border-top:1p
   <a class="wordmark" href="#top"><span>AYA</span>ELBETAR</a>
   <div class="nav-right">
     <div class="menu" id="menu">
-      <a href="#about">About</a><a href="#work">Work</a><a href="#build">Projects</a><a href="#method">Method</a><a href="#xp">Experience</a><a href="#offers">Services</a>
+      <a href="#about">About</a><a href="#work">Work</a><a href="#cases">Case studies</a><a href="#build">Projects</a><a href="#method">Method</a><a href="#xp">Experience</a><a href="#offers">Services</a>
     </div>
     <button class="counter mono qa-only" id="counter" type="button" aria-label="Open bug hunt progress"><i></i><span id="counterText">Bugs 0/5</span></button>
     <span class="counter mono pm-only"><i></i>Product view</span>
@@ -462,24 +489,41 @@ footer{background:var(--ink);color:#8C948E;padding:22px var(--gut);border-top:1p
   </div>
 </section>
 
-<section id="build">
+<section id="cases">
   <div class="wrap">
-    <p class="eyebrow mono">04 · Open projects</p>
-    <h2 class="h-xl">What I build <em>in the open.</em></h2>
-    <p class="lede">Five public repositories. Each one can be cloned and run, and shows how I set up the work for a team.</p>
+    <p class="eyebrow mono">04 · Case studies</p>
+    <h2 class="h-xl">Three problems, <em>start to finish.</em></h2>
+    <p class="lede">Each one opens with a summary you can read in 30 seconds. The detail is below it for anyone who wants it.</p>
+    <div class="cases">
+      <a class="case" href="cases/arabic-diacritics.html"><span class="mono">QA · Arabic and RTL</span><h3>Arabic marks cut off at the top of the text</h3><dl><div><dt>Problem</dt><dd>Diacritics were clipped on every onboarding screen, on iOS and Android.</dd></div><div><dt>Outcome</dt><dd>One number in the font explained every case. Fixed inside the agreed scope, with a test that guards the rule.</dd></div></dl><span class="go">Read the case study →</span></a>
+      <a class="case" href="cases/weekly-parent-report.html" data-role="pm"><span class="mono">Product · Full-stack feature</span><h3>Weekly Parent Report, end to end</h3><dl><div><dt>Problem</dt><dd>Parents wanted to see what their child read and listened to each week.</dd></div><div><dt>Outcome</dt><dd>API, app screen and weekly push behind one switch, released as an experiment with a written release order and rollback.</dd></div></dl><span class="go">Read the case study →</span></a>
+      <a class="case" href="cases/llm-eval-suite.html"><span class="mono">AI · Demo project</span><h3>Does the chatbot invent things?</h3><dl><div><dt>Problem</dt><dd>A catalog assistant must answer only from its catalog, in the user's language.</dd></div><div><dt>Outcome</dt><dd>30 golden cases, deterministic checks and a quality gate that fails CI when a threshold is missed.</dd></div></dl><span class="go">Read the case study →</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="build" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow mono">05 · Open projects</p>
+    <h2 class="h-xl">One product, <em>idea to AI evals.</em></h2>
+    <p class="lede">Three of my public repositories follow the same demo product, Story Shelf, a children's reading app: first what to build, then how it is tested, then how its AI assistant is evaluated.</p>
+    <div class="flow">
+      <a href="https://github.com/ayaelbetar/product-portfolio" data-role="pm"><span class="n">Step 1 · Define</span><h3>Product portfolio</h3><p>Product brief, RICE prioritisation, PRD, success metrics, acceptance criteria in Gherkin and a test strategy with a traceability matrix.</p><span class="go">View on GitHub ↗</span></a>
+      <a href="https://github.com/ayaelbetar/qa-automation-framework"><span class="n">Step 2 · Test</span><h3>QA automation framework</h3><p>Playwright and TypeScript. End-to-end journeys, accessibility checks with axe (WCAG 2.1 AA) and a performance budget that fails the build, on desktop and a mobile viewport.</p><span class="go">View on GitHub ↗</span></a>
+      <a href="https://github.com/ayaelbetar/llm-eval-suite"><span class="n">Step 3 · Evaluate the AI</span><h3>LLM eval suite</h3><p>Evaluation tests for the app's chatbot: correct answers, invented facts, refusals, reply language (English and Arabic) and consistency across rewordings.</p><span class="go">View on GitHub ↗</span></a>
+    </div>
+    <p class="flow-note">Story Shelf is fictional. Its users, numbers and recorded answers were written for these demos. Nothing comes from a client.</p>
+    <p class="sub">Also public</p>
     <div class="build">
-      <a href="https://github.com/ayaelbetar/qa-automation-framework"><span class="n">01</span><h3>QA automation framework</h3><p>Playwright and TypeScript. End-to-end journeys, accessibility checks with axe (WCAG 2.1 AA) and a performance budget that fails the build. Runs on desktop and a mobile viewport.</p><span class="go">View on GitHub ↗</span></a>
-      <a href="https://github.com/ayaelbetar/playwright-e2e-framework"><span class="n">02</span><h3>Playwright E2E framework</h3><p>UI and API tests with page objects, fixtures, test-data factories and contract checks. CI runs in parallel shards and writes a flaky-test report on every run.</p><span class="go">View on GitHub ↗</span></a>
-      <a href="https://github.com/ayaelbetar/llm-eval-suite"><span class="n">03</span><h3>LLM eval suite</h3><p>Evaluation tests for a chatbot: correct answers, invented facts, refusals, reply language (English and Arabic) and consistency across rewordings. 30 golden cases with CI thresholds.</p><span class="go">View on GitHub ↗</span></a>
-      <a href="https://github.com/ayaelbetar/case-studies" data-role="pm"><span class="n">04</span><h3>Engineering case studies</h3><p>11 case studies from a React Native children's reading app: root-cause analysis, Arabic and RTL typography, offline states, feature flags and the release pipeline.</p><span class="go">View on GitHub ↗</span></a>
-      <a href="https://github.com/ayaelbetar/product-portfolio" data-role="pm"><span class="n">05</span><h3>Product portfolio</h3><p>One feature taken from idea to test plan: product brief, RICE prioritisation, PRD, success metrics, acceptance criteria in Gherkin and a test strategy with a traceability matrix.</p><span class="go">View on GitHub ↗</span></a>
+      <a href="https://github.com/ayaelbetar/playwright-e2e-framework"><h3>Playwright E2E framework</h3><p>UI and API tests against two public practice apps, with page objects, fixtures, test-data factories and contract checks. CI runs in parallel shards and writes a flaky-test report on every run.</p><span class="go">View on GitHub ↗</span></a>
+      <a href="https://github.com/ayaelbetar/case-studies"><h3>Engineering case studies</h3><p>11 case studies from a React Native children's reading app: root-cause analysis, Arabic and RTL typography, offline states, feature flags and the release pipeline.</p><span class="go">View on GitHub ↗</span></a>
     </div>
   </div>
 </section>
 
 <section id="method" style="padding-top:0">
   <div class="wrap">
-    <p class="eyebrow mono">05 · Method</p>
+    <p class="eyebrow mono">06 · Method</p>
     <h2 class="h-xl">Two roles, <em>one habit:</em> check it early.</h2>
     <div class="cols">
       <div class="col qa">
@@ -512,7 +556,7 @@ footer{background:var(--ink);color:#8C948E;padding:22px var(--gut);border-top:1p
 
 <section id="xp" style="padding-top:0">
   <div class="wrap">
-    <p class="eyebrow mono">06 · Experience</p>
+    <p class="eyebrow mono">07 · Experience</p>
     <h2 class="h-xl">Where I have <em>worked.</em></h2>
     <ul class="xp">
       <li><strong>Senior QA Engineer</strong><span class="co">vyzn · Switzerland</span><span class="ln">Release testing of a building performance analysis platform, in a German-language UI.</span></li>
@@ -528,7 +572,7 @@ footer{background:var(--ink);color:#8C948E;padding:22px var(--gut);border-top:1p
 
 <section id="voices" style="padding-top:0">
   <div class="wrap">
-    <p class="eyebrow mono">07 · What colleagues say</p>
+    <p class="eyebrow mono">08 · What colleagues say</p>
     <h2 class="h-xl">From 18 LinkedIn <em>recommendations.</em></h2>
     <div class="quotes">
       <figure><blockquote>“…one of the most dedicated and talented QA professionals I have come across.”</blockquote><figcaption><b>Nahla Ramadan</b> · Chief Programmer, Dual for Information Tech</figcaption></figure>
@@ -541,7 +585,7 @@ footer{background:var(--ink);color:#8C948E;padding:22px var(--gut);border-top:1p
 
 <section id="kit" style="padding-top:0">
   <div class="wrap">
-    <p class="eyebrow mono">08 · <button class="bug" data-bug="1" type="button">Tolbox</button></p>
+    <p class="eyebrow mono">09 · <button class="bug" data-bug="1" type="button">Tolbox</button></p>
     <h2 class="h-xl">What I <em>work with.</em></h2>
     <div class="kit">
       <div>
@@ -549,8 +593,10 @@ footer{background:var(--ink);color:#8C948E;padding:22px var(--gut);border-top:1p
         <div class="chips"><span>Functional</span><span>Regression</span><span>Exploratory</span><span>End-to-end</span><span>Acceptance</span><span>LLM feature testing</span></div>
         <h3>API and debugging</h3>
         <div class="chips"><span>Postman</span><span>Swagger</span><span>Chrome DevTools</span><span>SQL</span></div>
-        <h3>Mobile and automation</h3>
-        <div class="chips"><span>iOS and Android real devices</span><span>BrowserStack</span><span>Playwright</span><span>Selenium WebDriver</span></div>
+        <h3>Mobile</h3>
+        <div class="chips"><span>iOS and Android real devices</span><span>BrowserStack</span></div>
+        <h3>Automation and CI</h3>
+        <div class="chips"><span>Playwright</span><span>Selenium WebDriver</span><span>TypeScript</span><span>Python</span><span>GitHub Actions</span></div>
         <h3>Process</h3>
         <div class="chips"><span>Agile / Scrum</span><span>Jira</span><span>Azure DevOps</span><span>QMetry</span><span>TestRail</span></div>
       </div>
@@ -566,7 +612,7 @@ footer{background:var(--ink);color:#8C948E;padding:22px var(--gut);border-top:1p
 
 <section id="offers" style="padding-top:0">
   <div class="wrap">
-    <p class="eyebrow mono">09 · Work with me</p>
+    <p class="eyebrow mono">10 · Work with me</p>
     <h2 class="h-xl qa-only">Not sure what your next release <em>will break?</em></h2>
     <h2 class="h-xl pm-only">A feature idea that is <em>still vague?</em></h2>
     <div class="offers qa-only">
@@ -585,7 +631,7 @@ footer{background:var(--ink);color:#8C948E;padding:22px var(--gut);border-top:1p
 
 <section class="contact" id="contact">
   <div class="wrap">
-    <p class="eyebrow mono">10 · Contact</p>
+    <p class="eyebrow mono">11 · Contact</p>
     <h2 class="h-xl">Let's release it <em>without the surprises.</em></h2>
     <p class="lede" style="color:#C9CEC8">Available for QA and product contracts across EU and US time zones.</p>
     <div class="row">
@@ -605,9 +651,10 @@ footer{background:var(--ink);color:#8C948E;padding:22px var(--gut);border-top:1p
 </aside>
 
 <script>
+const STATUS='Open to new contracts';
 const BUGS = {
   1:{id:'BUG-101',sev:'Low',type:'Copy',title:'Typo in section label: “Tolbox”',
-     steps:['Scroll to section 08.','Read the small label above the heading.'],
+     steps:['Scroll to the section that lists tools.','Read the small label above the heading.'],
      exp:'Label reads “Toolbox”.',act:'Label reads “Tolbox” (one o missing).'},
   2:{id:'BUG-102',sev:'Medium',type:'Layout',title:'Tag overlaps the project title on the RSEEN card',
      steps:['Scroll to Selected work.','Look at the first card, between the title and the tags.'],
@@ -617,7 +664,7 @@ const BUGS = {
      exp:'Year reads 2026.',act:'Year reads 2062. The last two digits are swapped.'},
   4:{id:'BUG-104',sev:'Medium',type:'Localization',title:'Contact section shows a raw translation key',
      steps:['Scroll to Contact.','Read the status label after the button.'],
-     exp:'Label reads “Open to new contracts”.',act:'Label reads {{contact.status}}. The string was never resolved.'},
+     exp:'Label reads “'+STATUS+'”.',act:'Label reads {{contact.status}}. The string was never resolved.'},
   5:{id:'BUG-105',sev:'High',type:'Arabic / RTL',title:'Arabic text is reversed and its letters are disconnected',
      steps:['Scroll to Method.','Read the Arabic sample in the language box.'],
      exp:'“جودة اللغة العربية” reads right to left with joined letters.',act:'Characters render left to right, each one isolated.'}
@@ -635,7 +682,7 @@ function renderBug(n){
   b.classList.toggle('fixed',clean); b.tabIndex=state.mode==='pm'?-1:0;
   if(n===1) b.textContent=clean?'Toolbox':'Tolbox';
   if(n===3) b.textContent=clean?'2026':'2062';
-  if(n===4) b.textContent=clean?'Open to new contracts':'{{contact.status}}';
+  if(n===4) b.textContent=clean?STATUS:'{{contact.status}}';
   if(n===5){ b.textContent=clean?AR:BROKEN_AR; b.dir=clean?'rtl':'ltr'; if(clean) b.lang='ar'; else b.removeAttribute('lang'); }
   const nx=b.nextElementSibling; if(nx&&nx.classList.contains('fixed-mark')) nx.remove();
   if(found) b.after(mark());

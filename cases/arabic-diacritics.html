@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arabic marks cut off at the top of the text | Aya Elbetar</title>
+<meta name="description" content="Case study: Arabic diacritics were clipped on every onboarding screen of a children&#x27;s reading app. One number in the font explained every case.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Arabic marks cut off at the top of the text | Aya Elbetar">
+<meta property="og:description" content="Case study: Arabic diacritics were clipped on every onboarding screen of a children&#x27;s reading app. One number in the font explained every case.">
+<meta property="og:url" content="https://ayaelbetar.github.io/product-portfolio/cases/arabic-diacritics.html">
+<meta property="og:image" content="https://ayaelbetar.github.io/product-portfolio/cover.png">
+<meta name="theme-color" content="#EEF0EA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121614'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23FF4B1F' stroke-width='5'/%3E%3Cpath d='M32 22v20M22 32h20' stroke='%23FF4B1F' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=IBM+Plex+Sans+Arabic:wght@500&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#EEF0EA;--paper-2:#E3E6DD;--ink:#121614;--ink-2:#5A625D;--accent:#FF4B1F;--accent-ink:#C8360F;--pass:#177A4B;--line:#CDD2C6;
+--f-display:"Archivo","Arial Black",Impact,sans-serif;--f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--f-serif:"Instrument Serif",Georgia,"Times New Roman",serif;--f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--gut:clamp(18px,4vw,56px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
+background-image:linear-gradient(var(--paper-2) 1px,transparent 1px),linear-gradient(90deg,var(--paper-2) 1px,transparent 1px);background-size:28px 28px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px var(--gut);background:var(--paper);border-bottom:1.5px solid var(--ink)}
+.wordmark{font-family:var(--f-display);font-weight:800;letter-spacing:-.01em;text-decoration:none;line-height:.95;font-size:15px}
+.wordmark span{display:block;font-family:var(--f-mono);font-weight:500;font-size:9px;letter-spacing:.14em}
+.back{font-size:14px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);border-radius:999px;padding:7px 14px;background:var(--paper);white-space:nowrap}
+.back:hover{background:var(--paper-2)}
+main{max-width:860px;margin:0 auto;padding:clamp(36px,6vw,80px) var(--gut) 72px}
+.tag{color:var(--accent-ink)}
+h1{font-family:var(--f-display);font-stretch:105%;font-weight:800;text-transform:uppercase;font-size:clamp(34px,6vw,68px);line-height:.95;letter-spacing:-.025em;margin:14px 0 0;overflow-wrap:break-word}
+h1 em{font-family:var(--f-serif);font-weight:400;font-style:italic;text-transform:none;letter-spacing:-.01em;color:var(--accent-ink)}
+.meta{margin-top:18px;color:var(--ink-2);font-size:15px}
+.sum{margin-top:36px;border:1.5px solid var(--ink);border-radius:14px;background:var(--paper);box-shadow:6px 6px 0 var(--ink);display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.sum>div{padding:20px 22px;border-right:1.5px solid var(--ink);min-width:0}
+.sum>div:last-child{border-right:0}
+.sum h2{font-family:var(--f-mono);font-size:11.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);margin:0 0 8px}
+.sum p{margin:0;font-size:15.5px}
+@media (max-width:720px){.sum{grid-template-columns:minmax(0,1fr)}.sum>div{border-right:0;border-bottom:1.5px solid var(--ink)}.sum>div:last-child{border-bottom:0}}
+.note{margin-top:22px;font-size:14.5px;color:var(--ink-2);border-left:3px solid var(--ink);padding-left:14px}
+article h2{font-family:var(--f-display);font-weight:800;font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;line-height:1.1;margin:56px 0 14px}
+article h3{font-size:18px;margin:26px 0 6px}
+article p{margin:0 0 14px;max-width:68ch}
+article ul{margin:0 0 14px;padding-left:22px;max-width:68ch}
+article li{margin-bottom:8px}
+article [lang=ar]{font-family:"IBM Plex Sans Arabic",var(--f-body)}
+pre{background:var(--ink);color:#E6EAE3;border-radius:12px;padding:18px 20px;overflow-x:auto;font-family:var(--f-mono);font-size:13.5px;line-height:1.55;margin:18px 0}
+.tw{overflow-x:auto;margin:18px 0;border:1.5px solid var(--ink);border-radius:12px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:460px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:11.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);border-bottom:1.5px solid var(--ink)}
+tr:last-child td{border-bottom:0}
+.end{margin-top:64px;padding-top:28px;border-top:1.5px solid var(--ink);display:flex;gap:14px 20px;flex-wrap:wrap;align-items:center}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#121614;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px;border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.cta:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.end a:not(.cta){font-family:var(--f-mono);font-size:13px;text-underline-offset:4px}
+.next{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.next a{display:block;text-decoration:none;border:1.5px solid var(--ink);border-radius:12px;padding:16px 18px;background:var(--paper)}
+.next a:hover{background:var(--paper-2)}
+.next strong{display:block;margin-top:4px;line-height:1.25}
+@media (max-width:620px){.next{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--ink);color:#8C948E;padding:22px var(--gut)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><a class="wordmark" href="../index.html"><span>AYA</span>ELBETAR</a><a class="back" href="../index.html#cases">← All case studies</a></header>
+<main>
+<article>
+<p class="mono tag">Case study · QA · Arabic and RTL</p>
+<h1>Arabic marks <em>cut off</em> at the top of the text</h1>
+<p class="meta">Children&#x27;s reading app · React Native, iOS and Android · Arabic first, right to left</p>
+<div class="sum"><div><h2>Problem</h2><p>The marks above Arabic letters were cut off on the first line of text, on every onboarding screen and on both platforms.</p></div><div><h2>What I did</h2><p>Started from the font, not the screens. Its real line height is 1.712 × the font size, and several styles were set to 1.3–1.6.</p></div><div><h2>Outcome</h2><p>Every affected style fixed inside the agreed scope, with a unit test that checks the rule so the bug cannot return quietly.</p></div></div>
+<p class="note"><strong>Status:</strong> Fix and tests ready. Review passed with no blockers.</p>
+
+<h2>The problem</h2>
+<p>In the onboarding flow, the marks above Arabic letters (the harakat, such as fatha and shadda) were cut off at the top of the first line of text. Readers of Arabic notice this at once, and it makes a children's app look careless.</p>
+<p>The task had clear limits: fix it on every onboarding screen, and change nothing outside onboarding. No changes to the app-wide theme or shared components.</p>
+<h2>Finding the root cause</h2>
+<ul>
+<li>The app uses an Arabic font, Baloo Bhaijaan 2, a public Google Font.</li>
+<li>Its metrics put the ascent at 1080 and the descent at 632 units per 1000 em. A full line therefore needs <strong>1.712 × the font size</strong>.</li>
+<li>Several onboarding styles set the line height to 1.3–1.6 × the font size. Anything below 1.712 cuts the top of the line, which is where the marks sit.</li>
+</ul>
+<p>So one rule explained every case. It was not a different bug on each screen.</p>
+<h2>The fix</h2>
+<ul>
+<li>I listed every onboarding screen and every Arabic text style on them.</li>
+<li>I raised each line height that was below the font's real line height, and left alone the styles that only hold symbols or digits, which have no marks above them.</li>
+<li>Everything stayed inside the onboarding feature, so nothing changed for the rest of the app.</li>
+<li>I added a unit test that checks the main titles and subtitles against the rule, so a future style change cannot bring the bug back unnoticed.</li>
+</ul>
+<pre>// Generic example: the smallest line height that keeps Arabic marks visible
+// for a font whose ascent + descent = 1.712 em.
+const ARABIC_LINE = 1.712;
+const lineHeightFor = (fontSize: number) =&gt; Math.ceil(fontSize * ARABIC_LINE);</pre>
+<h2>Staying inside the scope</h2>
+<p>In the same flow, product asked for the youngest age option to read <span lang="ar" dir="rtl">«1-2»</span> instead of <span lang="ar" dir="rtl">«2»</span>, with no backend change. The app already had a helper that formats age labels, so I reused it for the label only. The value sent to the server stayed the same, so no API change or data migration was needed.</p>
+<p>A reviewer then pointed out that the same age still reads <span lang="ar" dir="rtl">«2»</span> on another screen of the app. I raised it as a product decision instead of changing it silently.</p>
+<h2>What I learned</h2>
+<ul>
+<li>Typography bugs often come from one number, here the font's real line height, not from each screen.</li>
+<li>Keep a fix inside the agreed scope, and say clearly what is left outside it.</li>
+<li>Guard visual fixes with a test that checks the rule, not a screenshot.</li>
+</ul>
+</article>
+<div class="end"><a class="cta" href="https://www.upwork.com/freelancers/ayaelbetar">Hire me on Upwork <span aria-hidden="true">↗</span></a><a href="https://github.com/ayaelbetar/case-studies/blob/main/case-studies/02-arabic-diacritics-clipping.md">Full write-up on GitHub ↗</a></div>
+<nav class="next" aria-label="More case studies"><a href="weekly-parent-report.html"><span class="mono tag">Product · Full-stack feature</span><strong>Weekly Parent Report, end to end</strong></a><a href="llm-eval-suite.html"><span class="mono tag">AI · Demo project</span><strong>Does the chatbot invent things?</strong></a></nav>
+</main>
+<footer><span class="mono">Aya Elbetar · Senior QA Engineer &amp; Technical Product Manager</span></footer>
+</body>
+</html>

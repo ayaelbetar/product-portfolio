@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aya Elbetar | Senior QA Engineer &amp; Technical Product Manager</title>
+<meta name="claude:search" content="Personal portfolio site for a Senior QA Engineer and Technical Product Manager. The hero has a giant name with an inspection lens that follows the pointer and switches between a QA view and a Product view. In the QA view five bugs are planted for visitors to find, each opening a written bug report; the Product view swaps them for a prioritisation exercise. Sections cover about, selected work, open-source projects, working method, experience, case studies, recommendations, tools and contact.">
+<meta name="description" content="Aya Elbetar, Senior QA Engineer and Technical Product Manager. An interactive portfolio: find the five planted bugs in the QA view, or try a prioritisation exercise in the Product view.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aya Elbetar · Senior QA Engineer &amp; Technical Product Manager">
+<meta property="og:description" content="An interactive portfolio. Find the five planted bugs, or switch to the Product view and prioritise a backlog.">
+<meta property="og:url" content="https://ayaelbetar.github.io/product-portfolio/profile/">
+<meta property="og:image" content="https://ayaelbetar.github.io/product-portfolio/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EEF0EA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121614'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23FF4B1F' stroke-width='5'/%3E%3Cpath d='M32 22v20M22 32h20' stroke='%23FF4B1F' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=IBM+Plex+Sans+Arabic:wght@500&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a QA spec sheet. Graph-paper light pages alternate with one dark "work" band;
+   the single loud element is the hero lens over the giant name. Single theme by choice. */
+:root{
+  color-scheme: light;
+  --paper:#EEF0EA;      /* graph-paper page */
+  --paper-2:#E3E6DD;    /* ghost type, rules */
+  --ink:#121614;        /* text, dark band */
+  --ink-2:#5A625D;      /* secondary text */
+  --bug:#FF4B1F;        /* accent: defect marker, QA lens, CTA */
+  --pm:#3657FF;         /* product lens */
+  --pass:#177A4B;       /* semantic: fixed / passed */
+  --bug-ink:#C8360F;    /* the accent as text on light paper */
+  --line:#CDD2C6;
+  --f-display:"Archivo","Arial Black",Impact,sans-serif;
+  --f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --gut:clamp(16px,4vw,56px);
+  --accent:var(--bug);  /* fill, follows the chosen view */
+  --on-accent:var(--ink); /* text on that fill */
+  --accent-ink:var(--bug-ink); /* accent as text on paper */
+  --accent-d:var(--bug); /* accent as text on the dark band */
+}
+body[data-mode="pm"]{--accent:var(--pm);--on-accent:#fff;--accent-ink:var(--pm);--accent-d:#8196FF}
+body[data-mode="pm"] .qa-only,body[data-mode="qa"] .pm-only{display:none!important}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;overflow-x:hidden;
+  background-image:linear-gradient(var(--paper-2) 1px,transparent 1px),linear-gradient(90deg,var(--paper-2) 1px,transparent 1px);background-size:32px 32px}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pm);outline-offset:3px;border-radius:4px}
+h1,h2,h3,p{margin:0}
+h2,h3{text-wrap:balance}
+.mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px var(--gut);background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.wordmark{font-family:var(--f-display);font-stretch:110%;font-weight:900;line-height:.9;font-size:17px;text-decoration:none;letter-spacing:.01em}
+.wordmark span{display:block;font-family:var(--f-serif);font-weight:400;letter-spacing:.04em}
+.nav-right{display:flex;align-items:center;gap:10px}
+.counter{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--ink);border-radius:999px;padding:7px 12px;background:var(--paper);cursor:pointer}
+.counter i{width:9px;height:9px;border-radius:50%;background:var(--bug);display:block}
+.counter.done i{background:var(--pass)}
+span.counter{cursor:default}span.counter i{background:var(--pm)}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:600;padding:9px 16px;border-radius:8px;border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.cta:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+@media (max-width:520px){.cta.nav-cta{display:none}}
+.menu{display:flex;gap:4px;align-items:center}
+.menu a{text-decoration:none;font-size:14px;font-weight:500;padding:8px 10px;border-radius:6px}
+.menu a:hover{background:var(--paper-2)}
+.counter,.menu-btn{white-space:nowrap}
+@media (max-width:380px){.nav-right{gap:6px}.counter{padding:7px 9px;gap:6px}.menu-btn{padding:7px 10px}span.counter{display:none}}
+.menu-btn{display:none;border:1.5px solid var(--ink);background:var(--paper);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600;font-size:14px}
+@media (max-width:1180px){
+  .menu-btn{display:inline-block}
+  .menu{display:none;position:absolute;right:var(--gut);top:calc(100% + 8px);flex-direction:column;align-items:stretch;gap:0;min-width:220px;background:var(--paper);border:1.5px solid var(--ink);border-radius:12px;box-shadow:5px 5px 0 var(--ink);padding:6px}
+  .menu.open{display:flex}
+  .menu a{padding:11px 12px;font-size:15px}
+}
+
+/* hero stage */
+.stage{position:relative;height:clamp(400px,62vw,660px);overflow:hidden;border-bottom:1.5px solid var(--ink);--x:50%;--y:48%;--r:clamp(96px,15vw,190px);--lens:var(--bug);touch-action:pan-y}
+.stage{--on-lens:var(--ink)}.stage[data-lens="pm"]{--lens:var(--pm);--on-lens:#fff}
+.layer{position:absolute;inset:0;display:grid;place-items:center}
+.name{font-family:var(--f-display);font-stretch:112%;font-weight:900;font-style:italic;font-size:clamp(64px,17.5vw,290px);line-height:.8;letter-spacing:-.02em;text-transform:uppercase;transform:rotate(-7deg);white-space:nowrap;text-align:center;user-select:none}
+.name b{display:block;font-weight:900}
+.name b+b{margin-left:.5em}
+.ghost .name{color:var(--paper-2);-webkit-text-stroke:1px var(--line)}
+.blue{background:var(--ink);background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:16px 16px;clip-path:circle(var(--r) at var(--x) var(--y))}
+.blue .name{color:transparent;-webkit-text-stroke:2px var(--lens)}
+.ring{position:absolute;left:var(--x);top:var(--y);width:calc(var(--r)*2);height:calc(var(--r)*2);transform:translate(-50%,-50%);border-radius:50%;border:2px solid var(--ink);box-shadow:0 0 0 6px var(--paper),0 0 0 7.5px var(--ink),0 18px 40px rgba(18,22,20,.25);pointer-events:none}
+.ring::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;transform:translate(-50%,-50%);background:linear-gradient(var(--lens),var(--lens)) center/100% 1.5px no-repeat,linear-gradient(var(--lens),var(--lens)) center/1.5px 100% no-repeat}
+.lbl{position:absolute;font-family:var(--f-mono);font-size:11.5px;line-height:1.35;color:var(--on-lens);background:var(--lens);padding:5px 8px;border-radius:4px;white-space:nowrap;display:none}
+.stage[data-lens="qa"] .lbl.qa,.stage[data-lens="pm"] .lbl.pm{display:block}
+.lbl::before{content:"";position:absolute;left:-14px;top:50%;width:14px;height:1.5px;background:var(--lens)}
+.side{position:absolute;right:10px;top:50%;writing-mode:vertical-rl;transform:translateY(-50%);color:var(--ink-2)}
+.id-card{position:absolute;left:var(--gut);bottom:18px;background:var(--paper);border:1.5px solid var(--ink);border-radius:10px;padding:12px 16px;box-shadow:4px 4px 0 var(--ink);max-width:min(320px,calc(100% - 2*var(--gut)))}
+.id-card strong{display:block;font-size:15px;line-height:1.3}
+.id-card span{display:block;font-size:13.5px;color:var(--ink-2)}
+.lens-switch{position:absolute;right:var(--gut);bottom:18px;display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--paper);box-shadow:4px 4px 0 var(--ink)}
+.lens-switch button{border:0;background:none;padding:9px 16px;cursor:pointer;font-weight:600;font-size:14px}
+.lens-switch button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+@media (max-width:640px){.stage{height:440px;--y:34%}.id-card{bottom:76px}.lens-switch{left:var(--gut);right:auto}.side{display:none}}
+
+/* sections */
+section{padding:clamp(56px,8vw,112px) var(--gut);scroll-margin-top:56px}
+.wrap{max-width:1180px;margin:0 auto}
+.eyebrow{color:var(--ink-2);margin-bottom:18px;display:flex;gap:10px;align-items:center}
+.eyebrow::before{content:"";width:28px;height:1.5px;background:currentColor}
+.h-xl{font-family:var(--f-display);font-stretch:105%;font-weight:800;text-transform:uppercase;font-size:clamp(38px,7vw,96px);line-height:.92;letter-spacing:-.025em}
+.h-xl em{font-family:var(--f-serif);font-weight:400;font-style:italic;text-transform:none;letter-spacing:-.01em;color:var(--accent-ink)}
+.lede{max-width:62ch;font-size:clamp(17px,1.5vw,20px);color:var(--ink);margin-top:26px}
+.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
+@media (max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+
+.hunt{border:1.5px solid var(--ink);border-radius:14px;background:var(--paper);padding:22px;box-shadow:6px 6px 0 var(--ink)}
+.hunt h3{font-family:var(--f-display);font-weight:800;font-size:24px;line-height:1.1;text-transform:uppercase;letter-spacing:-.01em}
+.hunt p{margin-top:10px;color:var(--ink-2);font-size:15.5px}
+.pips{display:flex;gap:8px;margin:18px 0}
+.pips i{flex:1;height:10px;border-radius:3px;border:1.5px solid var(--ink);background:transparent;transition:background .3s}
+.pips i.on{background:var(--pass)}
+.ghost-btn{border:1.5px solid var(--ink);background:none;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:14px}
+.ghost-btn:hover{background:var(--ink);color:var(--paper)}
+.opts{display:grid;gap:8px;margin-top:16px}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--ink);border-radius:8px;padding:10px 12px;background:none;cursor:pointer;font-weight:600;font-size:14.5px;line-height:1.3}
+.opt:hover{background:var(--ink);color:var(--paper)}
+.rank{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.rank li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:baseline;font-size:14px;font-weight:600;line-height:1.3}
+.rank .sc{font-family:var(--f-mono);font-size:12px;font-variant-numeric:tabular-nums;font-weight:500}
+.rank .bar{grid-column:1/-1;height:8px;border-radius:2px;background:var(--paper-2);border:1px solid var(--line);overflow:hidden}
+.rank .bar b{display:block;height:100%;background:var(--ink-2)}
+.rank li.bet .bar b{background:var(--pm)}
+.rank .tg{font-family:var(--f-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;padding:2px 6px;border-radius:3px;margin-left:6px;white-space:nowrap;color:#fff;background:var(--pm)}
+.rank .tg.you{background:var(--ink)}
+.verdict{margin-top:14px;font-size:14.5px;color:var(--ink)}
+.verdict strong{display:block;margin-bottom:6px}
+.pick .foot{margin-top:14px;display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;font-size:13.5px}
+.pick .note{margin-top:10px;font-size:12.5px;color:var(--ink-2)}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start;margin-top:36px}
+@media (max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
+.about p{max-width:62ch;font-size:clamp(16.5px,1.35vw,18.5px)}
+.about p+p{margin-top:16px}
+/* building now */
+.build{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--paper);margin-top:16px}
+.build>a{display:block;padding:24px 22px;text-decoration:none;border-bottom:1.5px solid var(--ink);border-right:1.5px solid var(--ink);min-width:0;transition:background .15s}
+.build>a:hover{background:var(--paper-2)}
+.build>a:nth-child(even){border-right:0}
+.build>a{border-bottom:0}
+.build .n{font-family:var(--f-mono);font-size:12px;color:var(--accent-ink)}
+.build h3{font-family:var(--f-display);font-weight:800;font-size:22px;letter-spacing:-.015em;line-height:1.15;margin:8px 0 6px}
+.build p{font-size:15px;color:var(--ink-2);max-width:60ch}
+.build .go{display:inline-block;margin-top:10px;font-family:var(--f-mono);font-size:12px;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){.build{grid-template-columns:minmax(0,1fr)}.build>a:nth-child(n){border-right:0}.build>a:first-child{border-bottom:1.5px solid var(--ink)}}
+/* story shelf flow */
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin-top:44px}
+.flow>a{position:relative;display:block;text-decoration:none;border:1.5px solid var(--ink);border-radius:14px;background:var(--paper);padding:22px;box-shadow:5px 5px 0 var(--ink);min-width:0;transition:transform .15s,box-shadow .15s}
+.flow>a:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.flow>a+a::before{content:"→";position:absolute;left:-28px;top:50%;transform:translateY(-50%);font-family:var(--f-mono);font-size:20px;color:var(--ink)}
+.flow .n{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink)}
+.flow h3{font-family:var(--f-display);font-weight:800;font-size:22px;letter-spacing:-.015em;line-height:1.15;margin:8px 0 6px}
+.flow p{font-size:15px;color:var(--ink-2)}
+.flow .go,.case .go{display:inline-block;margin-top:10px;font-family:var(--f-mono);font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.flow-note{margin-top:18px;font-size:14.5px;color:var(--ink-2);max-width:70ch}
+.sub{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-top:48px}
+@media (max-width:860px){.flow{grid-template-columns:minmax(0,1fr);gap:34px}.flow>a+a::before{content:"↓";left:22px;top:-30px;transform:none}}
+/* case studies */
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px}
+@media (max-width:860px){.cases{grid-template-columns:minmax(0,1fr)}}
+.case{display:flex;flex-direction:column;gap:10px;text-decoration:none;border:1.5px solid var(--ink);border-radius:14px;background:var(--paper);padding:24px;min-width:0;transition:transform .15s,box-shadow .15s}
+.case:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.case .mono{color:var(--accent-ink)}
+.case h3{font-family:var(--f-display);font-weight:800;font-size:24px;letter-spacing:-.015em;line-height:1.1}
+.case p{font-size:15.5px;color:var(--ink-2)}
+.case dl{margin:4px 0 0;display:grid;gap:8px;font-size:14.5px}
+.case dt{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.case dd{margin:0}
+.case .go{margin-top:auto;padding-top:10px}
+body[data-mode="pm"] .case[data-role="pm"]{order:-1}
+.contact .links{display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center}
+.contact .links a{color:var(--paper);font-family:var(--f-mono);font-size:13px;text-underline-offset:4px}
+/* experience */
+.xp{list-style:none;margin:40px 0 0;padding:0;border-top:1.5px solid var(--ink)}
+.xp li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr) minmax(0,1.5fr);gap:6px 24px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.xp strong{font-size:17px;line-height:1.3}
+.xp .co{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2)}
+.xp .ln{font-size:15px;color:var(--ink-2);font-weight:400}
+@media (max-width:760px){.xp li{grid-template-columns:minmax(0,1fr);gap:3px}}
+/* offers */
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px}
+@media (max-width:860px){.offers{grid-template-columns:minmax(0,1fr)}}
+.offer{border:1.5px solid var(--ink);border-radius:14px;background:var(--paper);padding:24px;display:flex;flex-direction:column;gap:10px}
+.offer:first-child{box-shadow:6px 6px 0 var(--ink)}
+.offer .mono{color:var(--accent-ink)}
+.offer h3{font-family:var(--f-display);font-weight:800;font-size:24px;letter-spacing:-.015em;line-height:1.1;text-transform:uppercase}
+.offer p{font-size:15.5px;color:var(--ink-2)}
+.offer ul{margin:4px 0 0;padding:0;list-style:none;font-size:14.5px;display:grid;gap:6px}
+.offer li{padding-left:20px;position:relative}
+.offer li::before{content:"✓";position:absolute;left:0;color:var(--pass);font-weight:700}
+.offers-foot{margin-top:28px;display:flex;gap:14px 20px;flex-wrap:wrap;align-items:center}
+.offers-foot span{font-size:15px;color:var(--ink-2)}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--paper);margin-top:44px}
+.nums>div{padding:26px 22px;border-right:1.5px solid var(--ink);min-width:0}
+.nums>div:last-child{border-right:0}
+.big{font-family:var(--f-display);font-stretch:110%;font-weight:900;font-size:clamp(40px,5.4vw,76px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;display:block}
+.nums p{margin-top:10px;font-size:14.5px;color:var(--ink-2);overflow-wrap:anywhere}
+@media (max-width:860px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums>div:nth-child(2){border-right:0}.nums>div:nth-child(-n+2){border-bottom:1.5px solid var(--ink)}}
+
+/* planted bugs */
+.bug{all:unset;cursor:pointer;display:inline;border-radius:3px;position:relative}
+.bug:focus-visible{outline:3px solid var(--pm);outline-offset:3px}
+body.hints .bug:not(.fixed){outline:3px dashed var(--bug);outline-offset:5px;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{outline-offset:8px}}
+body[data-mode="pm"] .bug{cursor:inherit;pointer-events:none;outline:none!important;animation:none!important}
+body[data-mode="pm"] .fixed-mark{display:none}
+body[data-mode="pm"] .card[data-role~="pm"]{order:-1}
+body[data-mode="pm"] .card:nth-child(n){margin-top:0}
+body[data-mode="pm"] .col.pm{order:-1}
+.fixed-mark{display:inline-flex;align-items:center;gap:4px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--pass);padding:2px 6px;border-radius:3px;margin-left:8px;vertical-align:middle;font-weight:500;font-style:normal;white-space:nowrap}
+
+/* work band */
+.work{background:var(--ink);color:var(--paper);background-image:none}
+.work .eyebrow{color:#9BA39D}
+.work .h-xl em,.contact .h-xl em{color:var(--accent-d)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px) clamp(20px,3vw,40px);margin-top:52px}
+@media (max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{min-width:0}
+.card:nth-child(even){margin-top:clamp(0px,6vw,80px)}
+@media (max-width:760px){.card:nth-child(even){margin-top:0}}
+.cover{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:var(--c);display:flex;align-items:flex-end;padding:18px;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.card:hover .cover{transform:translateY(-6px) rotate(-.6deg)}
+.cover .mega{position:absolute;left:-.04em;top:50%;transform:translateY(-54%) rotate(-7deg);font-family:var(--f-display);font-stretch:112%;font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(70px,13vw,170px);line-height:.8;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.5px var(--t);opacity:.55;white-space:nowrap}
+.cover .top{position:absolute;left:18px;right:18px;top:16px;display:flex;justify-content:space-between;color:var(--t)}
+.run{position:relative;background:rgba(255,255,255,.94);color:var(--ink);border-radius:10px;padding:10px 12px;font-family:var(--f-mono);font-size:11.5px;line-height:1.6;max-width:100%}
+.run b{color:var(--pass);font-weight:700}
+.run s{text-decoration:none;color:var(--bug-ink);font-weight:700}
+.card h3{font-family:var(--f-display);font-weight:800;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.02em;margin-top:18px;line-height:1.1}
+.card .meta{color:#9BA39D;margin-top:8px}
+.card p.d{color:#C9CEC8;margin-top:10px;font-size:15.5px;max-width:52ch}
+.tag-bug{display:inline-block;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:var(--bug);color:var(--ink);padding:4px 8px;border-radius:4px}
+.bug.tagwrap:not(.fixed) .tag-bug{transform:translate(-14px,-30px) rotate(-5deg)}
+.tagrow{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip-d{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid #4A524D;color:#C9CEC8;padding:3px 8px;border-radius:4px}
+
+/* method */
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:48px}
+@media (max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col{border:1.5px solid var(--ink);border-radius:14px;background:var(--paper);padding:26px}
+.col .mono{color:#fff;display:inline-block;padding:4px 9px;border-radius:4px}
+.col.qa .mono{background:var(--bug);color:var(--ink)}.col.pm .mono{background:var(--pm)}
+.col h3{font-family:var(--f-display);font-weight:800;font-size:28px;text-transform:uppercase;letter-spacing:-.015em;margin:14px 0 6px;line-height:1.05}
+.steps{list-style:none;margin:16px 0 0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;padding:13px 0;border-top:1px solid var(--line);font-size:15.5px}
+.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--f-mono);font-size:12px;color:var(--ink-2);padding-top:3px}
+.steps strong{display:block}
+.ar-line{margin-top:28px;border:1.5px dashed var(--ink);border-radius:12px;padding:18px 20px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--paper)}
+.ar{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;font-size:26px;font-weight:500}
+
+/* quotes */
+.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:44px;border-top:1.5px solid var(--ink)}
+@media (max-width:760px){.quotes{grid-template-columns:minmax(0,1fr)}}
+.quotes figure{margin:0;padding:30px 28px 30px 0;border-bottom:1.5px solid var(--ink)}
+.quotes figure:nth-child(odd){border-right:1.5px solid var(--ink)}
+.quotes figure:nth-child(even){padding-left:28px}
+@media (max-width:760px){.quotes figure:nth-child(n){border-right:0;padding:26px 0}}
+.quotes blockquote{margin:0;font-family:var(--f-serif);font-size:clamp(24px,2.6vw,34px);line-height:1.18;letter-spacing:-.005em}
+.quotes figcaption{margin-top:14px;font-size:14px;color:var(--ink-2)}
+.quotes figcaption b{color:var(--ink)}
+
+/* tools */
+.kit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);margin-top:44px}
+@media (max-width:760px){.kit{grid-template-columns:minmax(0,1fr)}}
+.kit h3{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);font-weight:500;margin:22px 0 10px}
+.kit h3:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1.5px solid var(--ink);border-radius:999px;padding:5px 12px;font-size:14px;background:var(--paper)}
+.cert{display:grid;gap:0;border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--paper)}
+.cert div{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}
+.cert div:last-child{border-bottom:0}
+.cert small{font-family:var(--f-mono);font-size:11.5px;color:var(--ink-2)}
+
+/* contact */
+.contact{background:var(--ink);color:var(--paper);background-image:none;text-align:left}
+.contact .eyebrow{color:#9BA39D}
+.contact .row{display:flex;gap:14px 20px;flex-wrap:wrap;align-items:center;margin-top:36px}
+.contact .addr{font-family:var(--f-mono);font-size:15px;color:#C9CEC8;overflow-wrap:anywhere}
+.contact .cta{border-color:var(--paper);box-shadow:3px 3px 0 var(--paper)}
+.contact .cta:hover{box-shadow:5px 5px 0 var(--paper)}
+.contact .bug.keybug{display:inline-block;font-family:var(--f-mono);font-size:12.5px;letter-spacing:.04em;border:1px solid #4A524D;color:#C9CEC8;padding:5px 10px;border-radius:999px}
+.ln{color:var(--paper);font-weight:600}
+footer{background:var(--ink);color:#8C948E;padding:22px var(--gut);border-top:1px solid #2C332F;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* report drawer */
+.report{position:fixed;right:16px;bottom:16px;z-index:50;width:min(390px,calc(100vw - 32px));max-height:calc(100% - 32px);overflow:auto;background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:14px;box-shadow:7px 7px 0 var(--ink);padding:18px;transform:translateY(calc(100% + 40px));transition:transform .4s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.report.open{transform:none;visibility:visible}
+.report header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.report .x{border:1.5px solid var(--ink);background:none;border-radius:6px;width:36px;height:36px;cursor:pointer;line-height:1}
+.report h3{font-family:var(--f-display);font-weight:800;font-size:20px;line-height:1.15;margin:12px 0 10px}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:3px;border:1px solid var(--ink)}
+.badge.sev{background:var(--bug);color:var(--ink);border-color:var(--bug)}
+.badge.ok{background:var(--pass);color:#fff;border-color:var(--pass)}
+.report dl{margin:12px 0 0;display:grid;gap:10px;font-size:14px}
+.report dt{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.report dd{margin:2px 0 0}
+.report ol{margin:2px 0 0;padding-left:18px}
+.release{margin-top:14px;padding:12px;border-radius:8px;background:var(--pass);color:#fff;font-weight:600;font-size:14.5px}
+
+@media (max-width:420px){.big{font-size:32px}.nums>div{padding:22px 14px}.nums p{font-size:13px;overflow-wrap:break-word}}
+@media (max-width:640px){.report{left:12px;right:12px;bottom:12px;width:auto;max-height:60%;padding:14px}.report h3{font-size:17px}.report dl{font-size:13px;gap:7px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body data-mode="qa">
+
+<nav class="nav" aria-label="Main">
+  <a class="wordmark" href="#top"><span>AYA</span>ELBETAR</a>
+  <div class="nav-right">
+    <div class="menu" id="menu">
+      <a href="#about">About</a><a href="#work">Work</a><a href="#cases">Case studies</a><a href="#build">Projects</a><a href="#method">Method</a><a href="#xp">Experience</a>
+    </div>
+    <button class="counter mono qa-only" id="counter" type="button" aria-label="Open bug hunt progress"><i></i><span id="counterText">Bugs 0/5</span></button>
+    <span class="counter mono pm-only"><i></i>Product view</span>
+    <a class="cta nav-cta" href="#contact">Contact <span aria-hidden="true">↓</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</nav>
+
+<header class="stage" id="top" data-lens="qa">
+  <div class="layer ghost" aria-hidden="true"><div class="name"><b>Aya</b><b>Elbetar</b></div></div>
+  <div class="layer blue" aria-hidden="true">
+    <div class="name"><b>Aya</b><b>Elbetar</b></div>
+    <span class="lbl qa" style="left:12%;top:20%">TC-014 role permissions · PASS</span>
+    <span class="lbl qa" style="left:56%;top:16%">API ↔ UI data match · PASS</span>
+    <span class="lbl qa" style="left:40%;top:46%">edge case found before dev</span>
+    <span class="lbl qa" style="left:8%;top:66%">iOS · Android · real devices</span>
+    <span class="lbl qa" style="left:62%;top:62%">root cause: network payload</span>
+    <span class="lbl qa" style="left:34%;top:84%">regression suite · green</span>
+    <span class="lbl pm" style="left:12%;top:20%">As a lender, I want to…</span>
+    <span class="lbl pm" style="left:56%;top:16%">acceptance criteria · agreed</span>
+    <span class="lbl pm" style="left:40%;top:46%">priority: must-have</span>
+    <span class="lbl pm" style="left:8%;top:66%">requirement ID → test case</span>
+    <span class="lbl pm" style="left:62%;top:62%">release readiness · go</span>
+    <span class="lbl pm" style="left:34%;top:84%">built and tested hands-on</span>
+  </div>
+  <div class="ring" aria-hidden="true"></div>
+  <div class="side mono" aria-hidden="true">Portfolio · 2026</div>
+  <h1 class="id-card"><strong>Aya Elbetar</strong><span>Senior QA Engineer &amp; Technical Product Manager</span><span>Web, mobile, API and AI products</span></h1>
+  <div class="lens-switch" role="group" aria-label="Choose view">
+    <button type="button" id="lensQa" aria-pressed="true">QA view</button>
+    <button type="button" id="lensPm" aria-pressed="false">Product view</button>
+  </div>
+</header>
+
+<main>
+<section id="intro">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow mono">01 · Statement</p>
+      <h2 class="h-xl qa-only">A portfolio that <em>passes inspection.</em></h2>
+      <p class="lede qa-only">I test products the way their hardest user would, and I manage them the way a tester would: requirements read before a line is written, acceptance criteria that can be checked, and a clear go or no-go before every release.</p>
+      <h2 class="h-xl pm-only">A roadmap that <em>can be tested.</em></h2>
+      <p class="lede pm-only">I manage products the way a tester would. Every requirement gets an ID, every acceptance criterion can be checked, and every release ends with a written go or no-go. A requirement nobody can test is not finished.</p>
+    </div>
+    <aside class="hunt pick pm-only" aria-labelledby="pickTitle">
+      <p class="mono" style="color:var(--pm)">Live exercise</p>
+      <h3 id="pickTitle">Which idea would you build next?</h3>
+      <p id="pickIntro">Four ideas for a children's reading app. The goal this quarter: more children finishing the books they start. Pick one, then compare with my call.</p>
+      <div id="pickBody"></div>
+      <p class="note">Sample case from my product portfolio. The product and its numbers are fictional and show the method.</p>
+    </aside>
+    <aside class="hunt qa-only" aria-labelledby="huntTitle">
+      <p class="mono" style="color:var(--bug-ink)">Live test</p>
+      <h3 id="huntTitle">I planted 5 bugs in this page</h3>
+      <p>Find one and click it. You get the report I would file, and the page fixes itself.</p>
+      <div class="pips" id="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <button class="ghost-btn" id="hintBtn" type="button">Take me to a bug</button>
+    </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="nums">
+      <div><span class="big">5+</span><p>years in software QA</p></div>
+      <div><span class="big">2+</span><p>years in product management</p></div>
+      <div><span class="big">18</span><p>LinkedIn recommendations from dev teams</p></div>
+      <div><span class="big">100%</span><p>Job Success on Upwork, Top Rated</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow mono">02 · About</p>
+    <h2 class="h-xl">Tester by training, <em>product by habit.</em></h2>
+    <div class="about">
+      <div>
+        <p>I am a Senior QA Engineer with 5+ years of testing B2B SaaS, AI, ERP and EdTech products for teams in Switzerland, the United States, the United Kingdom, Qatar and Saudi Arabia. Much of my work is on workflow-heavy products with several user roles: multi-stage approvals, role-based permissions and restricted data.</p>
+        <p>For the last 2+ years I have also worked on the product side. I define requirements and priorities, then build and test features hands-on with AI-assisted coding tools. The two jobs feed each other: I write requirements that can be tested, and I test with the user's goal in mind.</p>
+      </div>
+      <div class="cert">
+        <div><strong>Currently</strong><small>Senior QA · vyzn, BlueCart</small></div>
+        <div><strong>Also</strong><small>Technical Product Engineer · Noory Books</small></div>
+        <div><strong>Certified</strong><small>ISTQB CTFL · Mobile Testing</small></div>
+        <div><strong>Languages</strong><small>Arabic native · English C1 · German B2</small></div>
+        <div><strong>Time zones</strong><small>EU and US</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap">
+    <p class="eyebrow mono">03 · Selected work</p>
+    <h2 class="h-xl">Products I helped <em>ship safely.</em></h2>
+    <div class="cards">
+
+      <article class="card">
+        <div class="cover" style="--c:#2B3BD6;--t:#C9D0FF">
+          <div class="top mono"><span>QA</span><span>AI · Fintech</span></div>
+          <div class="mega" aria-hidden="true">Rseen</div>
+          <div class="run">approval flow: RM → team head → credit<br><b>✓</b> each role sees only its stage</div>
+        </div>
+        <h3>RSEEN</h3>
+        <div class="tagrow"><button class="bug tagwrap" data-bug="2" type="button"><span class="tag-bug">Arabic QA</span></button><span class="chip-d">Multi-role workflow</span></div>
+        <p class="meta mono">AI credit analysis · Saudi lenders</p>
+        <p class="d">End-to-end QA of a multi-role approval workflow, document extraction accuracy and Arabic language quality.</p>
+      </article>
+
+      <article class="card">
+        <div class="cover" style="--c:#0B6747;--t:#D6F7E8">
+          <div class="top mono"><span>QA</span><span>SaaS · Hospitality</span></div>
+          <div class="mega" aria-hidden="true">BlueCart</div>
+          <div class="run">28 of 32 planned cases executed<br><s>7</s> defects confirmed · QuickBooks sync: <s>7</s> more</div>
+        </div>
+        <h3>BlueCart</h3>
+        <p class="meta mono">Ordering &amp; inventory · USA</p>
+        <p class="d">Tested AI invoice OCR, barcode management, inventory matching and the QuickBooks Online integration. Found duplicate bills and sync failures that showed no error.</p>
+      </article>
+
+      <article class="card" data-role="pm">
+        <div class="cover" style="--c:#F2B01E;--t:#5B3D00">
+          <div class="top mono"><span>Product</span><span>EdTech · Kids</span></div>
+          <div class="mega" aria-hidden="true">Noory</div>
+          <div class="run">requirement → build → edge cases<br><b>✓</b> pre-release validation</div>
+        </div>
+        <h3>Noory Books</h3>
+        <p class="meta mono">Technical Product Engineer · UK</p>
+        <p class="d">I define requirements and priorities for an Arabic children's reading platform, then build and test features hands-on with AI-assisted coding tools.</p>
+      </article>
+
+      <article class="card" data-role="pm qa">
+        <div class="cover" style="--c:#7A1F3D;--t:#FFC7D8">
+          <div class="top mono"><span>Product + QA</span><span>ERP · Mobile</span></div>
+          <div class="mega" aria-hidden="true">Elite</div>
+          <div class="run">3 enterprise products · risk-based plans<br><b>✓</b> release readiness confirmed</div>
+        </div>
+        <h3>Elite Projects Qatar</h3>
+        <p class="meta mono">Technical Product Manager &amp; Senior QA</p>
+        <p class="d">Combined both roles on an ERP system and two mobile apps: clarified acceptance criteria, led mobile QA on iOS and Android, validated business rules with SQL.</p>
+      </article>
+
+      <article class="card">
+        <div class="cover" style="--c:#D9DED3;--t:#3C453F">
+          <div class="top mono"><span>QA</span><span>SaaS · Construction</span></div>
+          <div class="mega" aria-hidden="true">vyzn</div>
+          <div class="run">German-language UI · import → mapping → calc<br><b>✓</b> QA reference guide written</div>
+        </div>
+        <h3>vyzn</h3>
+        <p class="meta mono">Building performance analysis · Switzerland</p>
+        <p class="d">I test each release against permissions and business rules, and wrote the QA product reference guide the team uses for test design.</p>
+      </article>
+
+      <article class="card">
+        <div class="cover" style="--c:#FF4B1F;--t:#4A1000">
+          <div class="top mono"><span>QA</span><span>EdTech · LMS</span></div>
+          <div class="mega" aria-hidden="true">Classera</div>
+          <div class="run">5 product lines · Android + iOS<br><b>✓</b> shorter regression cycles</div>
+        </div>
+        <h3>Classera</h3>
+        <p class="meta mono">Smart learning · Saudi Arabia</p>
+        <p class="d">Led mobile QA for five product lines, tested web, mobile and API layers every sprint, and set test coverage standards that shortened regression cycles.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="cases">
+  <div class="wrap">
+    <p class="eyebrow mono">04 · Case studies</p>
+    <h2 class="h-xl">Three problems, <em>start to finish.</em></h2>
+    <p class="lede">Each one opens with a summary you can read in 30 seconds. The detail is below it for anyone who wants it.</p>
+    <div class="cases">
+      <a class="case" href="cases/arabic-diacritics.html"><span class="mono">QA · Arabic and RTL</span><h3>Arabic marks cut off at the top of the text</h3><dl><div><dt>Problem</dt><dd>Diacritics were clipped on every onboarding screen, on iOS and Android.</dd></div><div><dt>Outcome</dt><dd>One number in the font explained every case. Fixed inside the agreed scope, with a test that guards the rule.</dd></div></dl><span class="go">Read the case study →</span></a>
+      <a class="case" href="cases/weekly-parent-report.html" data-role="pm"><span class="mono">Product · Full-stack feature</span><h3>Weekly Parent Report, end to end</h3><dl><div><dt>Problem</dt><dd>Parents wanted to see what their child read and listened to each week.</dd></div><div><dt>Outcome</dt><dd>API, app screen and weekly push behind one switch, released as an experiment with a written release order and rollback.</dd></div></dl><span class="go">Read the case study →</span></a>
+      <a class="case" href="cases/llm-eval-suite.html"><span class="mono">AI · Demo project</span><h3>Does the chatbot invent things?</h3><dl><div><dt>Problem</dt><dd>A catalog assistant must answer only from its catalog, in the user's language.</dd></div><div><dt>Outcome</dt><dd>30 golden cases, deterministic checks and a quality gate that fails CI when a threshold is missed.</dd></div></dl><span class="go">Read the case study →</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="build" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow mono">05 · Open projects</p>
+    <h2 class="h-xl">One product, <em>idea to AI evals.</em></h2>
+    <p class="lede">Three of my public repositories follow the same demo product, Story Shelf, a children's reading app: first what to build, then how it is tested, then how its AI assistant is evaluated.</p>
+    <div class="flow">
+      <a href="https://github.com/ayaelbetar/product-portfolio" data-role="pm"><span class="n">Step 1 · Define</span><h3>Product portfolio</h3><p>Product brief, RICE prioritisation, PRD, success metrics, acceptance criteria in Gherkin and a test strategy with a traceability matrix.</p><span class="go">View on GitHub ↗</span></a>
+      <a href="https://github.com/ayaelbetar/qa-automation-framework"><span class="n">Step 2 · Test</span><h3>QA automation framework</h3><p>Playwright and TypeScript. End-to-end journeys, accessibility checks with axe (WCAG 2.1 AA) and a performance budget that fails the build, on desktop and a mobile viewport.</p><span class="go">View on GitHub ↗</span></a>
+      <a href="https://github.com/ayaelbetar/llm-eval-suite"><span class="n">Step 3 · Evaluate the AI</span><h3>LLM eval suite</h3><p>Evaluation tests for the app's chatbot: correct answers, invented facts, refusals, reply language (English and Arabic) and consistency across rewordings.</p><span class="go">View on GitHub ↗</span></a>
+    </div>
+    <p class="flow-note">Story Shelf is fictional. Its users, numbers and recorded answers were written for these demos. Nothing comes from a client.</p>
+    <p class="sub">Also public</p>
+    <div class="build">
+      <a href="https://github.com/ayaelbetar/playwright-e2e-framework"><h3>Playwright E2E framework</h3><p>UI and API tests against two public practice apps, with page objects, fixtures, test-data factories and contract checks. CI runs in parallel shards and writes a flaky-test report on every run.</p><span class="go">View on GitHub ↗</span></a>
+      <a href="https://github.com/ayaelbetar/case-studies"><h3>Engineering case studies</h3><p>11 case studies from a React Native children's reading app: root-cause analysis, Arabic and RTL typography, offline states, feature flags and the release pipeline.</p><span class="go">View on GitHub ↗</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="method" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow mono">06 · Method</p>
+    <h2 class="h-xl">Two roles, <em>one habit:</em> check it early.</h2>
+    <div class="cols">
+      <div class="col qa">
+        <span class="mono">QA view</span>
+        <h3>How I test</h3>
+        <ol class="steps">
+          <li><div><strong>Read the requirement first</strong>I review user stories before development and raise gaps and edge cases while they are still cheap.</div></li>
+          <li><div><strong>Plan by risk</strong>Functional, regression, smoke and end-to-end coverage, weighted to what would hurt most in production.</div></li>
+          <li><div><strong>Check the data, not only the screen</strong>REST APIs in Postman and Swagger, SQL validation, and API values compared with what the UI shows.</div></li>
+          <li><div><strong>Find the cause</strong>DevTools, network payloads and logs, then a report with exact steps a developer can replay.</div></li>
+        </ol>
+      </div>
+      <div class="col pm">
+        <span class="mono">Product view</span>
+        <h3>How I manage</h3>
+        <ol class="steps">
+          <li><div><strong>Define what done means</strong>Requirements and priorities written so each one can be tested.</div></li>
+          <li><div><strong>Agree acceptance criteria</strong>With developers and stakeholders, before the sprint starts.</div></li>
+          <li><div><strong>Build and verify hands-on</strong>I use AI-assisted coding tools to build features, then test them like any other release.</div></li>
+          <li><div><strong>Call the release</strong>A written go or no-go with evidence and the remaining risk named.</div></li>
+        </ol>
+      </div>
+    </div>
+    <div class="ar-line">
+      <div><p class="mono" style="color:var(--ink-2)">Also tested: Arabic language quality and RTL</p><p style="font-size:15.5px;margin-top:4px">Arabic is my first language. English C1, German B2.</p></div>
+      <button class="bug ar" data-bug="5" type="button" id="arBug" dir="rtl" lang="ar" aria-label="Arabic sample text">جودة اللغة العربية</button>
+    </div>
+  </div>
+</section>
+
+<section id="xp" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow mono">07 · Experience</p>
+    <h2 class="h-xl">Where I have <em>worked.</em></h2>
+    <ul class="xp">
+      <li><strong>Senior QA Engineer</strong><span class="co">vyzn · Switzerland</span><span class="ln">Release testing of a building performance analysis platform, in a German-language UI.</span></li>
+      <li><strong>Senior QA Engineer</strong><span class="co">BlueCart · USA</span><span class="ln">AI invoice OCR, inventory matching and QuickBooks Online integration testing.</span></li>
+      <li><strong>Technical Product Engineer</strong><span class="co">Noory Books · UK</span><span class="ln">Requirements, priorities and hands-on feature work on an Arabic children's reading platform.</span></li>
+      <li><strong>Technical Product Manager &amp; Senior QA Engineer</strong><span class="co">Elite Projects Qatar</span><span class="ln">Product management and QA for an ERP system and two mobile apps.</span></li>
+      <li><strong>Freelance QA Engineer, Top Rated</strong><span class="co">Upwork</span><span class="ln">13 contracts with a 100% Job Success Score.</span></li>
+      <li><strong>Software QA Engineer</strong><span class="co">Classera · Saudi Arabia</span><span class="ln">Mobile QA lead on Android and iOS for five EdTech product lines.</span></li>
+      <li><strong>Software QA Engineer</strong><span class="co">Murabba.Dev · Egypt</span><span class="ln">Functional, regression and cross-browser testing of e-commerce web and mobile apps.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="voices" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow mono">08 · What colleagues say</p>
+    <h2 class="h-xl">From 18 LinkedIn <em>recommendations.</em></h2>
+    <div class="quotes">
+      <figure><blockquote>“…one of the most dedicated and talented QA professionals I have come across.”</blockquote><figcaption><b>Nahla Ramadan</b> · Chief Programmer, Dual for Information Tech</figcaption></figure>
+      <figure><blockquote>“…consistently caught edge cases that improved our releases.”</blockquote><figcaption><b>Adel Tawalbeh</b> · Software Engineer, Classera</figcaption></figure>
+      <figure><blockquote>“…a natural talent for spotting potential issues early.”</blockquote><figcaption><b>Hamza Aboras</b> · Development Team Lead, Classera</figcaption></figure>
+      <figure><blockquote>“…precise details and steps…”</blockquote><figcaption><b>Hassan Ezz</b> · Odoo Developer, on my bug reports</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="kit" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow mono">09 · <button class="bug" data-bug="1" type="button">Tolbox</button></p>
+    <h2 class="h-xl">What I <em>work with.</em></h2>
+    <div class="kit">
+      <div>
+        <h3>Testing</h3>
+        <div class="chips"><span>Functional</span><span>Regression</span><span>Exploratory</span><span>End-to-end</span><span>Acceptance</span><span>LLM feature testing</span></div>
+        <h3>API and debugging</h3>
+        <div class="chips"><span>Postman</span><span>Swagger</span><span>Chrome DevTools</span><span>SQL</span></div>
+        <h3>Mobile</h3>
+        <div class="chips"><span>iOS and Android real devices</span><span>BrowserStack</span></div>
+        <h3>Automation and CI</h3>
+        <div class="chips"><span>Playwright</span><span>Selenium WebDriver</span><span>TypeScript</span><span>Python</span><span>GitHub Actions</span></div>
+        <h3>Process</h3>
+        <div class="chips"><span>Agile / Scrum</span><span>Jira</span><span>Azure DevOps</span><span>QMetry</span><span>TestRail</span></div>
+      </div>
+      <div class="cert">
+        <div><strong>ISTQB Mobile Application Testing</strong><small>CTMAT · ASTQB</small></div>
+        <div><strong>ISTQB Foundation Level</strong><small>CTFL · ASTQB</small></div>
+        <div><strong>BSc Computer Science, Information Systems</strong><small>Fayoum University</small></div>
+        <div><strong>Languages</strong><small>Arabic native · English C1 · German B2</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow mono">10 · Contact</p>
+    <h2 class="h-xl">Let's release it <em>without the surprises.</em></h2>
+    <p class="lede" style="color:#C9CEC8">Open to senior QA and technical product roles with teams in Europe and the US.</p>
+    <div class="row">
+      <a class="cta" id="hireCta" href="https://www.linkedin.com/in/aya-elbetar/">Message me on LinkedIn <span aria-hidden="true">↗</span></a>
+      <span class="links"><a href="https://github.com/ayaelbetar">GitHub ↗</a><a href="https://www.upwork.com/freelancers/ayaelbetar">Upwork ↗</a></span>
+      <span><button class="bug keybug" data-bug="4" type="button">{{contact.status}}</button></span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><span class="mono">Aya Elbetar · <button class="bug" data-bug="3" type="button">2062</button></span><span class="mono qa-only" id="footState">Build status: 5 known defects</span><span class="mono pm-only">Product view</span></footer>
+
+<aside class="report" id="report" aria-live="polite" aria-label="Bug report">
+  <header><span class="mono" id="rId">BUG</span><button class="x" id="rClose" type="button" aria-label="Close report">×</button></header>
+  <div id="rBody"></div>
+</aside>
+
+<script>
+const STATUS='Open to new roles';
+const BUGS = {
+  1:{id:'BUG-101',sev:'Low',type:'Copy',title:'Typo in section label: “Tolbox”',
+     steps:['Scroll to the section that lists tools.','Read the small label above the heading.'],
+     exp:'Label reads “Toolbox”.',act:'Label reads “Tolbox” (one o missing).'},
+  2:{id:'BUG-102',sev:'Medium',type:'Layout',title:'Tag overlaps the project title on the RSEEN card',
+     steps:['Scroll to Selected work.','Look at the first card, between the title and the tags.'],
+     exp:'Tag sits on the tag row, level with the others.',act:'Tag is shifted up and rotated, covering part of the title.'},
+  3:{id:'BUG-103',sev:'Low',type:'Data',title:'Footer shows the year 2062 instead of 2026',
+     steps:['Scroll to the footer.','Read the year next to the name.'],
+     exp:'Year reads 2026.',act:'Year reads 2062. The last two digits are swapped.'},
+  4:{id:'BUG-104',sev:'Medium',type:'Localization',title:'Contact section shows a raw translation key',
+     steps:['Scroll to Contact.','Read the status label after the button.'],
+     exp:'Label reads “'+STATUS+'”.',act:'Label reads {{contact.status}}. The string was never resolved.'},
+  5:{id:'BUG-105',sev:'High',type:'Arabic / RTL',title:'Arabic text is reversed and its letters are disconnected',
+     steps:['Scroll to Method.','Read the Arabic sample in the language box.'],
+     exp:'“جودة اللغة العربية” reads right to left with joined letters.',act:'Characters render left to right, each one isolated.'}
+};
+const AR = 'جودة اللغة العربية';
+const $ = s => document.querySelector(s);
+const state = { found: [], mode: 'qa', pick: null };
+
+const BROKEN_AR=[...AR].reverse().join('\u200c');
+function mark(){ const m=document.createElement('span'); m.className='fixed-mark'; m.textContent='✓ fixed'; return m; }
+// Draw one planted bug in its broken or fixed state. Product view always shows the page clean.
+function renderBug(n){
+  const found=state.found.includes(n), clean=found||state.mode==='pm';
+  const b=document.querySelector('.bug[data-bug="'+n+'"]'); if(!b) return;
+  b.classList.toggle('fixed',clean); b.tabIndex=state.mode==='pm'?-1:0;
+  if(n===1) b.textContent=clean?'Toolbox':'Tolbox';
+  if(n===3) b.textContent=clean?'2026':'2062';
+  if(n===4) b.textContent=clean?STATUS:'{{contact.status}}';
+  if(n===5){ b.textContent=clean?AR:BROKEN_AR; b.dir=clean?'rtl':'ltr'; if(clean) b.lang='ar'; else b.removeAttribute('lang'); }
+  const nx=b.nextElementSibling; if(nx&&nx.classList.contains('fixed-mark')) nx.remove();
+  if(found) b.after(mark());
+}
+function renderBugs(){ [1,2,3,4,5].forEach(renderBug); }
+
+// Product view exercise: RICE ranking taken from the sample case in my product portfolio.
+const IDEAS=[
+  {k:'dark', t:'Dark mode', rice:15000, say:'Top RICE score, and it does ship. It is not the bet: its effect on reading is minimal.'},
+  {k:'read', t:'Read-along audio highlighting', rice:9600, bet:true, say:'Same call as mine.'},
+  {k:'mail', t:'Parent weekly email summary', rice:6250, say:'Wide reach, but confidence is 50%. It is unclear whether parents act on it.'},
+  {k:'teach',t:'Teacher classroom accounts', rice:500, say:'The biggest impact per user, but it opens a new segment. That needs a strategy decision before a score.'}
+];
+function renderPick(){
+  const box=$('#pickBody'), pick=IDEAS.find(i=>i.k===state.pick);
+  if(!pick){
+    box.innerHTML='<div class="opts">'+[IDEAS[3],IDEAS[0],IDEAS[2],IDEAS[1]].map(i=>'<button class="opt" type="button" data-pick="'+i.k+'">'+i.t+'</button>').join('')+'</div>';
+    return;
+  }
+  box.innerHTML='<ol class="rank">'+IDEAS.map(i=>'<li class="'+(i.bet?'bet':'')+'"><span>'+i.t+(i.bet?'<span class="tg">My bet</span>':'')+(i.k===pick.k?'<span class="tg you">Your pick</span>':'')+'</span><span class="sc">RICE '+i.rice.toLocaleString('en-US')+'</span><span class="bar"><b style="width:'+Math.max(3,i.rice/150)+'%"></b></span></li>').join('')+'</ol>'+
+    '<p class="verdict"><strong></strong>My call: read-along highlighting is the next bet, because it serves the quarter\'s goal. Dark mode tops the ranking only because it is cheap, so it ships alongside as a small task. RICE is an input, not the decision.</p>'+
+    '<div class="foot"><button class="ghost-btn" type="button" id="pickAgain">Pick again</button><a href="https://github.com/ayaelbetar/product-portfolio">Read the full case: brief, PRD, metrics, test strategy ↗</a></div>';
+  box.querySelector('.verdict strong').textContent=pick.say;
+}
+function setMode(k){
+  state.mode=k; document.body.dataset.mode=k; $('#top').dataset.lens=k;
+  $('#lensQa').setAttribute('aria-pressed',k==='qa'); $('#lensPm').setAttribute('aria-pressed',k==='pm');
+  $('#report').classList.remove('open'); renderBugs();
+}
+function modeFromHash(){ return location.hash==='#product' ? 'pm' : (location.hash==='#qa' ? 'qa' : null); }
+function paint(){
+  const n=state.found.length;
+  $('#counterText').textContent='Bugs '+n+'/5';
+  $('#counter').classList.toggle('done',n===5);
+  document.querySelectorAll('#pips i').forEach((p,i)=>p.classList.toggle('on',i<n));
+  $('#hintBtn').textContent = n===5 ? 'All 5 found' : (n? 'Take me to the next bug':'Take me to a bug'); $('#hintBtn').disabled = n===5;
+  $('#footState').textContent = n===5 ? 'Build status: all checks passed' : 'Build status: '+(5-n)+' known defect'+(5-n===1?'':'s');
+}
+function showReport(n){
+  const d=BUGS[n], done=state.found.length===5;
+  $('#rId').textContent=d.id;
+  $('#rBody').innerHTML='<h3></h3><div class="badges"><span class="badge sev">Severity: '+d.sev+'</span><span class="badge">'+d.type+'</span><span class="badge ok">Status: fixed</span></div>'+
+    '<dl><div><dt>Steps to reproduce</dt><dd><ol>'+d.steps.map(s=>'<li>'+s+'</li>').join('')+'</ol></dd></div><div><dt>Expected</dt><dd class="e"></dd></div><div><dt>Actual</dt><dd class="a"></dd></div></dl>'+
+    (done?'<div class="release">5 of 5 found. Release approved. You have a tester\'s eye.</div>':'<p class="mono" style="margin-top:14px;color:var(--ink-2)">'+(5-state.found.length)+' still open</p>');
+  $('#rBody h3').textContent=d.title; $('#rBody .e').textContent=d.exp; $('#rBody .a').textContent=d.act;
+  $('#report').classList.add('open');
+}
+function progressPanel(){
+  const n=state.found.length;
+  $('#rId').textContent='Test run';
+  $('#rBody').innerHTML='<h3>'+n+' of 5 planted bugs found</h3><p style="font-size:14.5px;color:var(--ink-2)">'+(n===5?'All fixed. Release approved.':'Click anything on the page that looks wrong. Use “Take me to a bug” in the first section if you get stuck.')+'</p>';
+  $('#report').classList.add('open');
+}
+
+function start(saved){
+  (saved && Array.isArray(saved.found) ? saved.found : []).forEach(n=>{ if(BUGS[n] && !state.found.includes(n)) state.found.push(n); });
+  if(saved && IDEAS.some(i=>i.k===saved.pick)) state.pick=saved.pick;
+  setMode(modeFromHash() || (saved && saved.mode==='pm' ? 'pm' : 'qa')); renderPick(); paint();
+  addEventListener('hashchange',()=>{ const m=modeFromHash(); if(m && m!==state.mode) setMode(m); });
+  document.addEventListener('click',e=>{
+    const o=e.target.closest('[data-pick]'); if(o){ state.pick=o.dataset.pick; renderPick(); return; }
+    if(e.target.closest('#pickAgain')){ state.pick=null; renderPick(); return; }
+    const b=e.target.closest('.bug'); if(!b || state.mode==='pm') return;
+    const n=+b.dataset.bug;
+    if(!state.found.includes(n)){ state.found.push(n); renderBug(n); paint(); }
+    showReport(n);
+  });
+  $('#rClose').addEventListener('click',()=>$('#report').classList.remove('open'));
+  const menu=$('#menu'), mb=$('#menuBtn'); const setMenu=o=>{ menu.classList.toggle('open',o); mb.setAttribute('aria-expanded',o); };
+  mb.addEventListener('click',e=>{ e.stopPropagation(); setMenu(!menu.classList.contains('open')); });
+  menu.addEventListener('click',e=>{ if(e.target.closest('a')) setMenu(false); });
+  document.addEventListener('click',e=>{ if(!e.target.closest('#menu')) setMenu(false); });
+  $('#counter').addEventListener('click',progressPanel);
+  $('#hintBtn').addEventListener('click',()=>{ const n=[2,5,1,4,3].find(k=>!state.found.includes(k)); if(!n) return; document.body.classList.add('hints'); $('#report').classList.remove('open'); document.querySelector('.bug[data-bug="'+n+'"]').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ $('#report').classList.remove('open'); $('#menu').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded',false); } });
+  // Close the report when the visitor scrolls on by hand (not on scripted or focus scrolling).
+  let openAt=0; new MutationObserver(()=>{ openAt=performance.now(); }).observe($('#report'),{attributes:true,attributeFilter:['class']});
+  const userScroll=e=>{ if(performance.now()-openAt>600 && !e.target.closest('#report')) $('#report').classList.remove('open'); };
+  addEventListener('wheel',userScroll,{passive:true}); addEventListener('touchmove',userScroll,{passive:true});
+
+  // lens
+  const stage=$('#top');
+  const choose=k=>{ setMode(k); try{ history.replaceState(null,'',k==='pm'?'#product':'#qa'); }catch(e){} };
+  $('#lensQa').addEventListener('click',()=>choose('qa'));
+  $('#lensPm').addEventListener('click',()=>choose('pm'));
+  let manual=false, t0=performance.now(), onScreen=true; const small=matchMedia('(max-width:640px)');
+  if('IntersectionObserver' in window) new IntersectionObserver(es=>{ onScreen=es[0].isIntersecting; }).observe(stage);
+  const move=e=>{ const r=stage.getBoundingClientRect(); manual=true; stage.style.setProperty('--x',(e.clientX-r.left)+'px'); stage.style.setProperty('--y',(e.clientY-r.top)+'px'); };
+  stage.addEventListener('pointermove',move);
+  stage.addEventListener('pointerdown',move);
+  stage.addEventListener('pointerleave',()=>{ manual=false; t0=performance.now(); });
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    (function drift(t){ if(!manual && onScreen){ const s=(t-t0)/1000; stage.style.setProperty('--x',(50+18*Math.sin(s*.45))+'%'); stage.style.setProperty('--y',(small.matches?(32+7*Math.sin(s*.7+1)):(48+14*Math.sin(s*.7+1)))+'%'); } requestAnimationFrame(drift); })(t0);
+  }
+}
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot) hot.snapshot(()=>({found:state.found,mode:state.mode,pick:state.pick}));
+if(hot&&hot.ready) hot.ready(start); else start((hot&&hot.data)||{});
+</script>
+</body>
+</html>

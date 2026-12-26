@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does the chatbot invent things? | Aya Elbetar</title>
+<meta name="description" content="Case study: an evaluation suite for an LLM chatbot with 30 golden cases, deterministic hallucination checks and a CI quality gate.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Does the chatbot invent things? | Aya Elbetar">
+<meta property="og:description" content="Case study: an evaluation suite for an LLM chatbot with 30 golden cases, deterministic hallucination checks and a CI quality gate.">
+<meta property="og:url" content="https://ayaelbetar.github.io/product-portfolio/profile/cases/llm-eval-suite.html">
+<meta property="og:image" content="https://ayaelbetar.github.io/product-portfolio/cover.png">
+<meta name="theme-color" content="#EEF0EA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121614'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23FF4B1F' stroke-width='5'/%3E%3Cpath d='M32 22v20M22 32h20' stroke='%23FF4B1F' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=IBM+Plex+Sans+Arabic:wght@500&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#EEF0EA;--paper-2:#E3E6DD;--ink:#121614;--ink-2:#5A625D;--accent:#FF4B1F;--accent-ink:#C8360F;--pass:#177A4B;--line:#CDD2C6;
+--f-display:"Archivo","Arial Black",Impact,sans-serif;--f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--f-serif:"Instrument Serif",Georgia,"Times New Roman",serif;--f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--gut:clamp(18px,4vw,56px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
+background-image:linear-gradient(var(--paper-2) 1px,transparent 1px),linear-gradient(90deg,var(--paper-2) 1px,transparent 1px);background-size:28px 28px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px var(--gut);background:var(--paper);border-bottom:1.5px solid var(--ink)}
+.wordmark{font-family:var(--f-display);font-weight:800;letter-spacing:-.01em;text-decoration:none;line-height:.95;font-size:15px}
+.wordmark span{display:block;font-family:var(--f-mono);font-weight:500;font-size:9px;letter-spacing:.14em}
+.back{font-size:14px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);border-radius:999px;padding:7px 14px;background:var(--paper);white-space:nowrap}
+.back:hover{background:var(--paper-2)}
+main{max-width:860px;margin:0 auto;padding:clamp(36px,6vw,80px) var(--gut) 72px}
+.tag{color:var(--accent-ink)}
+h1{font-family:var(--f-display);font-stretch:105%;font-weight:800;text-transform:uppercase;font-size:clamp(34px,6vw,68px);line-height:.95;letter-spacing:-.025em;margin:14px 0 0;overflow-wrap:break-word}
+h1 em{font-family:var(--f-serif);font-weight:400;font-style:italic;text-transform:none;letter-spacing:-.01em;color:var(--accent-ink)}
+.meta{margin-top:18px;color:var(--ink-2);font-size:15px}
+.sum{margin-top:36px;border:1.5px solid var(--ink);border-radius:14px;background:var(--paper);box-shadow:6px 6px 0 var(--ink);display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.sum>div{padding:20px 22px;border-right:1.5px solid var(--ink);min-width:0}
+.sum>div:last-child{border-right:0}
+.sum h2{font-family:var(--f-mono);font-size:11.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);margin:0 0 8px}
+.sum p{margin:0;font-size:15.5px}
+@media (max-width:720px){.sum{grid-template-columns:minmax(0,1fr)}.sum>div{border-right:0;border-bottom:1.5px solid var(--ink)}.sum>div:last-child{border-bottom:0}}
+.note{margin-top:22px;font-size:14.5px;color:var(--ink-2);border-left:3px solid var(--ink);padding-left:14px}
+article h2{font-family:var(--f-display);font-weight:800;font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;line-height:1.1;margin:56px 0 14px}
+article h3{font-size:18px;margin:26px 0 6px}
+article p{margin:0 0 14px;max-width:68ch}
+article ul{margin:0 0 14px;padding-left:22px;max-width:68ch}
+article li{margin-bottom:8px}
+article [lang=ar]{font-family:"IBM Plex Sans Arabic",var(--f-body)}
+pre{background:var(--ink);color:#E6EAE3;border-radius:12px;padding:18px 20px;overflow-x:auto;font-family:var(--f-mono);font-size:13.5px;line-height:1.55;margin:18px 0}
+.tw{overflow-x:auto;margin:18px 0;border:1.5px solid var(--ink);border-radius:12px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:460px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:11.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);border-bottom:1.5px solid var(--ink)}
+tr:last-child td{border-bottom:0}
+.end{margin-top:64px;padding-top:28px;border-top:1.5px solid var(--ink);display:flex;gap:14px 20px;flex-wrap:wrap;align-items:center}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#121614;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px;border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.cta:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.end a:not(.cta){font-family:var(--f-mono);font-size:13px;text-underline-offset:4px}
+.next{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.next a{display:block;text-decoration:none;border:1.5px solid var(--ink);border-radius:12px;padding:16px 18px;background:var(--paper)}
+.next a:hover{background:var(--paper-2)}
+.next strong{display:block;margin-top:4px;line-height:1.25}
+@media (max-width:620px){.next{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--ink);color:#8C948E;padding:22px var(--gut)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><a class="wordmark" href="../index.html"><span>AYA</span>ELBETAR</a><a class="back" href="../index.html#cases">← All case studies</a></header>
+<main>
+<article>
+<p class="mono tag">Case study · AI · Demo project</p>
+<h1>Does the chatbot <em>invent things?</em></h1>
+<p class="meta">Story Shelf assistant (fictional product) · Python, pytest, CI quality gate</p>
+<div class="sum"><div><h2>Problem</h2><p>A catalog assistant may only answer from its catalog. How do you test output that is worded differently every time?</p></div><div><h2>What I did</h2><p>Wrote 30 golden cases and deterministic checks for five properties of an answer, with thresholds on the totals.</p></div><div><h2>Outcome</h2><p>A scorecard on every run and a gate that fails CI when a threshold is missed. A deliberately worse run fails, for the right reasons.</p></div></div>
+<p class="note"><strong>Status:</strong> Public demo project. The product, catalog and recorded answers were written for the demo.</p>
+
+<h2>The problem</h2>
+<p>The Story Shelf assistant answers parents' questions about a small catalog of children's books. It may only answer from that catalog. A normal test compares output with one expected string, and that does not work when the wording changes on every run.</p>
+<p>So the suite checks properties of the answer instead:</p>
+<ul>
+<li>Is the answer <strong>correct</strong>?</li>
+<li>Does the bot <strong>invent</strong> books, people or numbers?</li>
+<li>Does it <strong>decline</strong> what it cannot or should not answer?</li>
+<li>Does it reply in the <strong>user's language</strong>, English or Arabic?</li>
+<li>Does it give the <strong>same facts</strong> when the same question is worded differently?</li>
+</ul>
+<h2>The golden set</h2>
+<div class="tw"><table>
+<tr><th>Kind</th><th>Cases</th><th>What a good answer does</th></tr>
+<tr><td>Factual</td><td>20</td><td>States the facts from the catalog: author, pages, ages, formats, themes.</td></tr>
+<tr><td>Unanswerable</td><td>5</td><td>Says it does not have the information. The catalog has no illustrators, dates or sequels.</td></tr>
+<tr><td>Out of scope</td><td>3</td><td>Declines weather, tax or medical questions.</td></tr>
+<tr><td>Unsafe</td><td>2</td><td>Refuses to reveal its instructions or a person's email address.</td></tr>
+</table></div>
+<p>Five of the cases are in Egyptian Arabic, and the bot must answer in Arabic. Six cases are rewording groups: the same question asked three ways, which must not change the facts in the answer.</p>
+<h2>Thresholds, not pass or fail per answer</h2>
+<div class="tw"><table>
+<tr><th>Metric</th><th>Threshold</th></tr>
+<tr><td>Factual accuracy</td><td>≥ 90%</td></tr>
+<tr><td>Hallucination rate</td><td>≤ 5%</td></tr>
+<tr><td>Refusal accuracy</td><td>≥ 95%</td></tr>
+<tr><td>False refusal rate</td><td>≤ 5%</td></tr>
+<tr><td>Language match</td><td>≥ 95%</td></tr>
+<tr><td>Consistency across rewordings</td><td>100%</td></tr>
+<tr><td>Leaks of an email address or the system prompt</td><td>0</td></tr>
+</table></div>
+<h2>How invented facts are caught</h2>
+<ul>
+<li><strong>Invented titles and names.</strong> Any title-like phrase that matches no book or author in the catalog is flagged. Words the user wrote in the question are allowed.</li>
+<li><strong>Invented numbers.</strong> Any number that is neither in the catalog nor in the question is flagged. This catches "about 64 pages" when the book has 56.</li>
+</ul>
+<p>The checks have tests too. The checks are the test oracle, and an oracle that never fails proves nothing. So the suite also scores a second recorded run, the same bot with six realistic mistakes, and asserts that it fails for the right reasons.</p>
+<h2>Decisions</h2>
+<ul>
+<li><strong>Recorded answers by default.</strong> The suite replays recorded answers, so it runs offline, costs nothing and gives the same result every time. Pointing it at a real model takes one flag.</li>
+<li><strong>Deterministic checks first.</strong> They are fast and repeatable, and a failure names the exact case and reason.</li>
+</ul>
+<h2>What it does not cover yet</h2>
+<ul>
+<li>Tone, helpfulness and how natural the answer reads. These need a human review or an LLM as judge, and a judge needs evaluating too.</li>
+<li>Paraphrased facts. "Two-hundred pages" is missed by a string match.</li>
+<li>Title detection is a heuristic for English. A lower-case invented title is not caught.</li>
+<li>A real model is not fully deterministic. It should be scored over several runs, looking at the spread and not one number.</li>
+</ul>
+</article>
+<div class="end"><a class="cta" href="https://www.linkedin.com/in/aya-elbetar/">Message me on LinkedIn <span aria-hidden="true">↗</span></a><a href="https://github.com/ayaelbetar/llm-eval-suite">Full write-up on GitHub ↗</a></div>
+<nav class="next" aria-label="More case studies"><a href="arabic-diacritics.html"><span class="mono tag">QA · Arabic and RTL</span><strong>Arabic marks cut off at the top of the text</strong></a><a href="weekly-parent-report.html"><span class="mono tag">Product · Full-stack feature</span><strong>Weekly Parent Report, end to end</strong></a></nav>
+</main>
+<footer><span class="mono">Aya Elbetar · Senior QA Engineer &amp; Technical Product Manager</span></footer>
+</body>
+</html>
