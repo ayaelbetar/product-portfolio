@@ -144,16 +144,16 @@ section{padding:clamp(56px,8vw,112px) var(--gut);scroll-margin-top:56px}
 .about p{max-width:62ch;font-size:clamp(16.5px,1.35vw,18.5px)}
 .about p+p{margin-top:16px}
 /* building now */
-.build{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--paper);margin-top:16px}
-.build>a{display:block;padding:24px 22px;text-decoration:none;border-bottom:1.5px solid var(--ink);border-right:1.5px solid var(--ink);min-width:0;transition:background .15s}
+.build{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5px;border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--ink);margin-top:16px}
+.build>a{display:block;padding:24px 22px;text-decoration:none;min-width:0;background:var(--paper);transition:background .15s}
 .build>a:hover{background:var(--paper-2)}
-.build>a:nth-child(even){border-right:0}
-.build>a{border-bottom:0}
+
+
 .build .n{font-family:var(--f-mono);font-size:12px;color:var(--accent-ink)}
 .build h3{font-family:var(--f-display);font-weight:800;font-size:22px;letter-spacing:-.015em;line-height:1.15;margin:8px 0 6px}
 .build p{font-size:15px;color:var(--ink-2);max-width:60ch}
 .build .go{display:inline-block;margin-top:10px;font-family:var(--f-mono);font-size:12px;text-decoration:underline;text-underline-offset:3px}
-@media (max-width:760px){.build{grid-template-columns:minmax(0,1fr)}.build>a:nth-child(n){border-right:0}.build>a:first-child{border-bottom:1.5px solid var(--ink)}}
+@media (max-width:900px){.build{grid-template-columns:minmax(0,1fr)}}
 /* story shelf flow */
 .flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin-top:44px}
 .flow>a{position:relative;display:block;text-decoration:none;border:1.5px solid var(--ink);border-radius:14px;background:var(--paper);padding:22px;box-shadow:5px 5px 0 var(--ink);min-width:0;transition:transform .15s,box-shadow .15s}
@@ -515,6 +515,7 @@ footer{background:var(--ink);color:#8C948E;padding:22px var(--gut);border-top:1p
     <p class="flow-note">Story Shelf is fictional. Its users, numbers and recorded answers were written for these demos. Nothing comes from a client.</p>
     <p class="sub">Also public</p>
     <div class="build">
+      <a href="https://github.com/ayaelbetar/noory"><span class="n">Built end to end · Proof of concept</span><h3>Read with Noor</h3><p>A browser app for Arabic reading practice: a child reads a page aloud, the app evaluates the reading and plays the narrator. Plain JavaScript with 58 automated tests, and the PRD and QA strategy in the same repository.</p><span class="go">View on GitHub ↗</span></a>
       <a href="https://github.com/ayaelbetar/playwright-e2e-framework"><h3>Playwright E2E framework</h3><p>UI and API tests against two public practice apps, with page objects, fixtures, test-data factories and contract checks. CI runs in parallel shards and writes a flaky-test report on every run.</p><span class="go">View on GitHub ↗</span></a>
       <a href="https://github.com/ayaelbetar/case-studies"><h3>Engineering case studies</h3><p>11 case studies from a React Native children's reading app: root-cause analysis, Arabic and RTL typography, offline states, feature flags and the release pipeline.</p><span class="go">View on GitHub ↗</span></a>
     </div>
