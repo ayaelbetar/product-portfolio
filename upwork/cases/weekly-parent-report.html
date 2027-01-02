@@ -24,6 +24,9 @@ background-image:linear-gradient(var(--paper-2) 1px,transparent 1px),linear-grad
 a{color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+main:focus{outline:none}
 .top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px var(--gut);background:var(--paper);border-bottom:1.5px solid var(--ink)}
 .wordmark{font-family:var(--f-display);font-weight:800;letter-spacing:-.01em;text-decoration:none;line-height:.95;font-size:15px}
 .wordmark span{display:block;font-family:var(--f-mono);font-weight:500;font-size:9px;letter-spacing:.14em}
@@ -67,8 +70,9 @@ footer{background:var(--ink);color:#8C948E;padding:22px var(--gut)}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 <header class="top"><a class="wordmark" href="../index.html"><span>AYA</span>ELBETAR</a><a class="back" href="../index.html#cases">← All case studies</a></header>
-<main>
+<main id="main" tabindex="-1">
 <article>
 <p class="mono tag">Case study · Product · Full-stack feature</p>
 <h1>Weekly Parent Report, <em>end to end</em></h1>

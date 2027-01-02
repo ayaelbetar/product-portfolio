@@ -225,7 +225,22 @@ body[data-mode="pm"] .col.pm{order:-1}
 /* work band */
 .work{background:var(--ink);color:var(--paper);background-image:none}
 .work .eyebrow{color:#9BA39D}
+.cards{margin-top:36px!important}
 .work .h-xl em,.contact .h-xl em{color:var(--accent-d)}
+main:focus{outline:none}
+/* skip link */
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+/* promise line */
+.id-card em{display:block;font-family:var(--f-serif);font-style:italic;font-size:19px;line-height:1.2;color:var(--accent-ink);margin-top:6px}
+/* country filter */
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px;align-items:center}
+.filter .mono{color:#9BA39D;margin-right:6px}
+.filter button{font:inherit;font-size:14px;font-weight:500;color:var(--paper);background:transparent;border:1.5px solid #4A524D;border-radius:999px;padding:6px 14px;cursor:pointer;transition:background .15s,border-color .15s}
+.filter button:hover{border-color:var(--paper)}
+.filter button[aria-pressed="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.cards.filtered .card{margin-top:0}
+.card.off{display:none}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px) clamp(20px,3vw,40px);margin-top:52px}
 @media (max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}}
 .card{min-width:0}
@@ -272,7 +287,18 @@ body[data-mode="pm"] .col.pm{order:-1}
 .quotes figcaption b{color:var(--ink)}
 
 /* tools */
-.kit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);margin-top:44px}
+.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px}
+@media (max-width:1000px){.kit{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.skill{border:1.5px solid var(--ink);border-radius:14px;background:var(--paper);padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.skill h3{font-family:var(--f-display)!important;font-weight:800!important;font-size:21px!important;letter-spacing:-.015em!important;text-transform:none!important;color:var(--ink)!important;line-height:1.15;margin:0!important}
+.skill p{font-size:15.5px}
+.skill .mono{color:var(--accent-ink)}
+.skill small{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-family:var(--f-mono);font-size:11.5px;line-height:1.6;color:var(--ink-2)}
+.cert.wide{margin-top:20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cert.wide div:nth-child(odd){border-right:1px solid var(--line)}
+@media (max-width:760px){.cert.wide{grid-template-columns:minmax(0,1fr)}.cert.wide div:nth-child(odd){border-right:0}}
+.quotes-foot{margin-top:24px;font-family:var(--f-mono);font-size:13px}
+.quotes-foot a{text-underline-offset:4px}
 @media (max-width:760px){.kit{grid-template-columns:minmax(0,1fr)}}
 .kit h3{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);font-weight:500;margin:22px 0 10px}
 .kit h3:first-child{margin-top:0}
@@ -316,6 +342,7 @@ footer{background:var(--ink);color:#8C948E;padding:22px var(--gut);border-top:1p
 </style>
 </head>
 <body data-mode="qa">
+<a class="skip" href="#main">Skip to main content</a>
 
 <nav class="nav" aria-label="Main">
   <a class="wordmark" href="#top"><span>AYA</span>ELBETAR</a>
@@ -349,14 +376,14 @@ footer{background:var(--ink);color:#8C948E;padding:22px var(--gut);border-top:1p
   </div>
   <div class="ring" aria-hidden="true"></div>
   <div class="side mono" aria-hidden="true">Portfolio · 2026</div>
-  <h1 class="id-card"><strong>Aya Elbetar</strong><span>Senior QA Engineer (SDET) &amp; Technical Product Manager</span><span>Web, mobile, API and AI products</span></h1>
+  <h1 class="id-card"><strong>Aya Elbetar</strong><span>Senior QA Engineer (SDET) &amp; Technical Product Manager</span><span>Web, mobile, API and AI products</span><em class="qa-only">I find what breaks before your users do.</em><em class="pm-only">I make sure the right thing gets built, and that it works.</em></h1>
   <div class="lens-switch" role="group" aria-label="Choose view">
     <button type="button" id="lensQa" aria-pressed="true">QA view</button>
     <button type="button" id="lensPm" aria-pressed="false">Product view</button>
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 <section id="intro">
   <div class="wrap split">
     <div>
@@ -416,9 +443,10 @@ footer{background:var(--ink);color:#8C948E;padding:22px var(--gut);border-top:1p
   <div class="wrap">
     <p class="eyebrow mono">03 · Selected work</p>
     <h2 class="h-xl">Products I helped <em>ship safely.</em></h2>
-    <div class="cards">
+    <div class="filter" id="filter" role="group" aria-label="Filter work by client country"><span class="mono">Clients in</span><button type="button" data-c="all" aria-pressed="true">All</button><button type="button" data-c="ch" aria-pressed="false">Switzerland</button><button type="button" data-c="us" aria-pressed="false">USA</button><button type="button" data-c="uk" aria-pressed="false">UK</button><button type="button" data-c="qa" aria-pressed="false">Qatar</button><button type="button" data-c="sa" aria-pressed="false">Saudi Arabia</button></div>
+    <div class="cards" id="cards">
 
-      <article class="card">
+      <article data-c="sa" class="card">
         <div class="cover" style="--c:#2B3BD6;--t:#C9D0FF">
           <div class="top mono"><span>QA</span><span>AI · Fintech</span></div>
           <div class="mega" aria-hidden="true">Rseen</div>
@@ -430,7 +458,7 @@ footer{background:var(--ink);color:#8C948E;padding:22px var(--gut);border-top:1p
         <p class="d">End-to-end QA of a multi-role approval workflow, document extraction accuracy and Arabic language quality.</p>
       </article>
 
-      <article class="card">
+      <article data-c="us" class="card">
         <div class="cover" style="--c:#0B6747;--t:#D6F7E8">
           <div class="top mono"><span>QA</span><span>SaaS · Hospitality</span></div>
           <div class="mega" aria-hidden="true">BlueCart</div>
@@ -441,7 +469,7 @@ footer{background:var(--ink);color:#8C948E;padding:22px var(--gut);border-top:1p
         <p class="d">Tested AI invoice OCR, barcode management, inventory matching and the QuickBooks Online integration. Found duplicate bills and sync failures that showed no error.</p>
       </article>
 
-      <article class="card" data-role="pm">
+      <article data-c="uk" class="card" data-role="pm">
         <div class="cover" style="--c:#F2B01E;--t:#5B3D00">
           <div class="top mono"><span>Product</span><span>EdTech · Kids</span></div>
           <div class="mega" aria-hidden="true">Noory</div>
@@ -452,7 +480,7 @@ footer{background:var(--ink);color:#8C948E;padding:22px var(--gut);border-top:1p
         <p class="d">I define requirements and priorities for an Arabic children's reading platform, then build and test features hands-on with AI-assisted coding tools.</p>
       </article>
 
-      <article class="card" data-role="pm qa">
+      <article data-c="qa" class="card" data-role="pm qa">
         <div class="cover" style="--c:#7A1F3D;--t:#FFC7D8">
           <div class="top mono"><span>Product + QA</span><span>ERP · Mobile</span></div>
           <div class="mega" aria-hidden="true">Elite</div>
@@ -463,7 +491,7 @@ footer{background:var(--ink);color:#8C948E;padding:22px var(--gut);border-top:1p
         <p class="d">Combined both roles on an ERP system and two mobile apps: clarified acceptance criteria, led mobile QA on iOS and Android, validated business rules with SQL.</p>
       </article>
 
-      <article class="card">
+      <article data-c="ch" class="card">
         <div class="cover" style="--c:#D9DED3;--t:#3C453F">
           <div class="top mono"><span>QA</span><span>SaaS · Construction</span></div>
           <div class="mega" aria-hidden="true">vyzn</div>
@@ -474,7 +502,7 @@ footer{background:var(--ink);color:#8C948E;padding:22px var(--gut);border-top:1p
         <p class="d">I test each release against permissions and business rules, and wrote the QA product reference guide the team uses for test design.</p>
       </article>
 
-      <article class="card">
+      <article data-c="sa" class="card">
         <div class="cover" style="--c:#FF4B1F;--t:#4A1000">
           <div class="top mono"><span>QA</span><span>EdTech · LMS</span></div>
           <div class="mega" aria-hidden="true">Classera</div>
@@ -581,33 +609,28 @@ footer{background:var(--ink);color:#8C948E;padding:22px var(--gut);border-top:1p
       <figure><blockquote>“…a natural talent for spotting potential issues early.”</blockquote><figcaption><b>Hamza Aboras</b> · Development Team Lead, Classera</figcaption></figure>
       <figure><blockquote>“…precise details and steps…”</blockquote><figcaption><b>Hassan Ezz</b> · Odoo Developer, on my bug reports</figcaption></figure>
     </div>
+    <p class="quotes-foot"><a href="https://www.linkedin.com/in/aya-elbetar/details/recommendations/">Read all 18 on LinkedIn ↗</a></p>
   </div>
 </section>
 
 <section id="kit" style="padding-top:0">
   <div class="wrap">
     <p class="eyebrow mono">09 · <button class="bug" data-bug="1" type="button">Tolbox</button></p>
-    <h2 class="h-xl">What I <em>work with.</em></h2>
+    <h2 class="h-xl">What I do, <em>with proof.</em></h2>
     <div class="kit">
-      <div>
-        <h3>Testing</h3>
-        <div class="chips"><span>Functional</span><span>Regression</span><span>Exploratory</span><span>End-to-end</span><span>Acceptance</span><span>LLM feature testing</span></div>
-        <h3>API and debugging</h3>
-        <div class="chips"><span>Postman</span><span>Swagger</span><span>Chrome DevTools</span><span>SQL</span></div>
-        <h3>Mobile</h3>
-        <div class="chips"><span>iOS and Android real devices</span><span>BrowserStack</span></div>
-        <h3>Automation and CI</h3>
-        <div class="chips"><span>Playwright</span><span>Selenium WebDriver</span><span>TypeScript</span><span>Python</span><span>GitHub Actions</span></div>
-        <h3>Process</h3>
-        <div class="chips"><span>Agile / Scrum</span><span>Jira</span><span>Azure DevOps</span><span>QMetry</span><span>TestRail</span></div>
-      </div>
-      <div class="cert">
-        <div><strong>ISTQB Mobile Application Testing</strong><small>CTMAT · ASTQB</small></div>
-        <div><strong>ISTQB AI Testing</strong><small>CT-AI</small></div>
-        <div><strong>ISTQB Foundation Level</strong><small>CTFL · ASTQB</small></div>
-        <div><strong>BSc Computer Science, Information Systems</strong><small>Fayoum University</small></div>
-        <div><strong>Languages</strong><small>Arabic native · English C1 · German B2</small></div>
-      </div>
+      <article class="skill"><span class="mono">Release testing</span><h3>Functional and regression</h3><p>At vyzn I test each release against permissions and business rules, and wrote the QA reference guide the team uses for test design.</p><small>Functional · Regression · Exploratory · End-to-end · Acceptance</small></article>
+      <article class="skill"><span class="mono">API and data</span><h3>What happens behind the screen</h3><p>At BlueCart I executed 28 of 32 planned test cases and confirmed 7 defects, then found 7 more in the QuickBooks Online sync.</p><small>Postman · Swagger · SQL · Chrome DevTools</small></article>
+      <article class="skill"><span class="mono">Mobile</span><h3>iOS and Android on real devices</h3><p>At Classera I led mobile QA for five product lines and set test coverage standards that shortened regression cycles.</p><small>iOS and Android real devices · BrowserStack</small></article>
+      <article class="skill"><span class="mono">Automation and CI</span><h3>Checks that run on every push</h3><p>My public frameworks run end-to-end, accessibility and performance tests in CI, and fail the build when a budget is missed.</p><small>Playwright · Selenium WebDriver · TypeScript · Python · GitHub Actions</small></article>
+      <article class="skill"><span class="mono">Arabic and AI</span><h3>Language quality and AI output</h3><p>For RSEEN I test document extraction accuracy and Arabic language quality in an AI credit analysis product.</p><small>Arabic and RTL · LLM feature testing · evaluation sets</small></article>
+      <article class="skill"><span class="mono">Product</span><h3>Requirements that can be tested</h3><p>At Elite Projects Qatar I clarified acceptance criteria and confirmed release readiness for an ERP system and two mobile apps.</p><small>Agile / Scrum · Jira · Azure DevOps · QMetry · TestRail</small></article>
+    </div>
+    <div class="cert wide">
+      <div><strong>ISTQB Mobile Application Testing</strong><small>CTMAT · ASTQB</small></div>
+      <div><strong>ISTQB AI Testing</strong><small>CT-AI</small></div>
+      <div><strong>ISTQB Foundation Level</strong><small>CTFL · ASTQB</small></div>
+      <div><strong>BSc Computer Science, Information Systems</strong><small>Fayoum University</small></div>
+      <div><strong>Languages</strong><small>Arabic native · English C1 · German B2</small></div>
     </div>
   </div>
 </section>
@@ -639,7 +662,7 @@ footer{background:var(--ink);color:#8C948E;padding:22px var(--gut);border-top:1p
 const STATUS='Open to new roles';
 const BUGS = {
   1:{id:'BUG-101',sev:'Low',type:'Copy',title:'Typo in section label: “Tolbox”',
-     steps:['Scroll to the section that lists tools.','Read the small label above the heading.'],
+     steps:['Scroll to the section that lists skills and tools.','Read the small label above the heading.'],
      exp:'Label reads “Toolbox”.',act:'Label reads “Tolbox” (one o missing).'},
   2:{id:'BUG-102',sev:'Medium',type:'Layout',title:'Tag overlaps the project title on the RSEEN card',
      steps:['Scroll to Selected work.','Look at the first card, between the title and the tags.'],
@@ -736,6 +759,10 @@ function start(saved){
     showReport(n);
   });
   $('#rClose').addEventListener('click',()=>$('#report').classList.remove('open'));
+  $('#filter').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const c=b.dataset.c;
+    document.querySelectorAll('#filter button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    $('#cards').classList.toggle('filtered',c!=='all');
+    document.querySelectorAll('#cards .card').forEach(x=>x.classList.toggle('off',c!=='all'&&x.dataset.c!==c)); });
   const menu=$('#menu'), mb=$('#menuBtn'); const setMenu=o=>{ menu.classList.toggle('open',o); mb.setAttribute('aria-expanded',o); };
   mb.addEventListener('click',e=>{ e.stopPropagation(); setMenu(!menu.classList.contains('open')); });
   menu.addEventListener('click',e=>{ if(e.target.closest('a')) setMenu(false); });
